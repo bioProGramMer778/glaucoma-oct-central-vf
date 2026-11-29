@@ -37,21 +37,21 @@ def make_figure1_cohort_flow(m, out_path):
     s2_total = s2_qc["passed"] + s2_qc["center_unresolved"] + s2_qc["insufficient_ring_coverage"]
     s3_total = s3_qc["passed"] + s3_qc["center_unresolved"] + s3_qc["insufficient_ring_coverage"]
 
-    box(2.5, 73, 21.5, 18, "Harvard-GDP (Source)", ["1,000 public records (225x225)", "443 glaucoma-positive records", "All 1,000 in overlap screen"], fc="#eff6ff", ec="#146e9c")
-    box(26.5, 73, 21.5, 18, "Harvard-GF test (Source)", [f"{s2_total} glaucoma records (200x200)", "Strict CRC ZIP extraction", f"0/{s2_total} overlap vs 1,000 GDP"], fc="#eff6ff", ec="#146e9c")
-    box(51.5, 73, 22.0, 18, "Harvard-GF training (Source)", [f"{s3_total} glaucoma records (200x200)", "Previously untouched release", f"0/{s3_total} overlap vs 1,489 earlier"], fc="#fff7ed", ec="#d66c40")
+    box(2.5, 73, 21.5, 18, "Harvard-GDP (Source)", ["1,000 public records (225x225)", "443 glaucoma-positive records", "All 1,000 in match screen"], fc="#eff6ff", ec="#146e9c")
+    box(26.5, 73, 21.5, 18, "Harvard-GF test (Source)", [f"{s2_total} glaucoma records (200x200)", "Strict CRC ZIP extraction", f"0/{s2_total} exact TD/summary vs GDP"], fc="#eff6ff", ec="#146e9c")
+    box(51.5, 73, 22.0, 18, "Harvard-GF training (Source)", [f"{s3_total} glaucoma records (200x200)", "Untouched GF split", f"0/{s3_total} exact TD/summary vs 1,489"], fc="#fff7ed", ec="#d66c40")
     box(76.0, 73, 21.5, 18, "Indiana NFL Perimetry", ["Spectralis 768-pt circle scan", "Adult PWG, same eye, gap <=90d", "Vendor 6-sector OD/OS check"], fc="#f0fdf4", ec="#15803d")
 
-    box(2.5, 49, 21.5, 17, "GDP QC-Passed (n = 411)", ["Excl. 32 (18 ring, 14 disc)", f"Stage 1: {s1['dev_eyes']} dev / {s1['holdout_eyes']} hold", "411 -> Stage 2 & Stage 3 Dev"], fc="#f8fafc", ec="#38445c")
-    box(26.5, 49, 21.5, 17, f"GF test QC-Passed (n = {s2_qc['passed']})", [f"Excl. {s2_qc['insufficient_ring_coverage']} ring + {s2_qc['center_unresolved']} disc", "1,626 pos (522 central)", "Stage 2 Eval -> Stage 3 Dev"], fc="#f8fafc", ec="#38445c")
-    box(51.5, 49, 22.0, 17, f"GF training Held-Out (n = {s3['eyes']})", [f"Excl. {s3_qc['insufficient_ring_coverage']} ring + {s3_qc['center_unresolved']} disc", f"{s3['central_positives']} central pos ({s3['central_positive_eyes']} eyes)", f"{s3['peripheral_positives']} peripheral positive zones"], fc="#fff7ed", ec="#d66c40", lw=1.8)
-    box(76.0, 49, 21.5, 17, f"Indiana External (n = {s3_iu['eyes']})", ["18 same-day; median gap 5d", f"{s3_iu['central_positives']} central TD+ (9 eyes; 14/15 PD)", f"Repeat VF: {s3_rep['7_to_90_days']['td']['complete_index_and_repeat']} (<=90d), {s3_rep['7_to_180_days']['td']['complete_index_and_repeat']} (<=180d)"], fc="#f0fdf4", ec="#15803d", lw=1.6)
+    box(2.5, 49, 21.5, 17, "GDP QC-Passed (n = 411)", ["Excl. 32 (18 ring, 14 disc)", "Stage 1: 245+165=410 (1 tech-excl.)", "All 411 -> Stage 2 & Stage 3 Dev"], fc="#f8fafc", ec="#38445c")
+    box(26.5, 49, 21.5, 17, f"GF test QC-Passed (n = {s2_qc['passed']})", [f"Excl. {s2_qc['insufficient_ring_coverage']} ring + {s2_qc['center_unresolved']} disc", "1,626 pos regions (522 central)", "Stage 2 Eval -> Stage 3 Dev"], fc="#f8fafc", ec="#38445c")
+    box(51.5, 49, 22.0, 17, f"GF training Held-Out (n = {s3['eyes']})", [f"Excl. {s3_qc['insufficient_ring_coverage']} ring + {s3_qc['center_unresolved']} disc", f"{s3['central_positives']} pos central regions ({s3['central_positive_eyes']} eyes)", f"{s3['peripheral_positives']} pos peripheral regions"], fc="#fff7ed", ec="#d66c40", lw=1.8)
+    box(76.0, 49, 21.5, 17, f"Indiana External (n = {s3_iu['eyes']})", ["18 same-day; median gap 5d", f"{s3_iu['central_positives']} pos central regions (9 eyes; 14/15 PD)", f"Repeat VF: {s3_rep['7_to_90_days']['td']['complete_index_and_repeat']} (<=90d), {s3_rep['7_to_180_days']['td']['complete_index_and_repeat']} (<=180d)"], fc="#f0fdf4", ec="#15803d", lw=1.6)
 
     for cx in (13.25, 37.25, 62.5, 86.75):
         arrow(cx, 73, cx, 66.5)
 
-    box(2.5, 25, 45.5, 17, "Development Cohort (n = 851; 973 central pos / 420 eyes)", ["Source-stratified 5-fold CV (fixed SEED = 20261129)", "All scaling, penalties, Platt params & CNN stopping fitted OOF only", "Measured MD, TD, and PD strictly excluded from model inputs"], fc="#f1f5f9", ec="#0f172a", lw=1.6, title_fs=8.8, body_fs=7.6)
-    box(51.5, 25, 46.0, 17, "Evaluation & Exploratory Analysis Hierarchy", ["Locked Stage 3 Primary: 997 GF-training eyes (0.10 central FP/eye & 0.50 all-zone)", "Cross-Device External: 40 Indiana eyes (8 vs 16 sectors, blinded to VF)", "Exploratory Reanalyses (997 eyes): Stages 4-5 (Polar/CNN/ablations) & Part 2A (3 seeds/Platt)"], fc="#fffbeb", ec="#b45309", lw=1.5, title_fs=8.8, body_fs=7.4)
+    box(2.5, 25, 45.5, 17, "Development Cohort (n = 851; 973 pos central regions / 420 eyes)", ["Release-stratified 5-fold CV (fixed SEED = 20261129)", "All scaling, penalties, Platt params & CNN stopping fitted OOF only", "Measured MD, TD, and PD excluded from all OCT model inputs"], fc="#f1f5f9", ec="#0f172a", lw=1.6, title_fs=8.8, body_fs=7.6)
+    box(51.5, 25, 46.0, 17, "Evaluation & Exploratory Analysis Hierarchy", ["Locked Stage 3 Primary: 997 eyes (0.10 central FP/eye); 0.25-1.00 whole-field descriptive", "Cross-Device External: 40 Indiana eyes (8 vs 16 sectors, blinded to VF)", "Exploratory Reanalyses (same 997 eyes): Stages 4-5 & Part 2A (3 seeds/Platt)"], fc="#fffbeb", ec="#b45309", lw=1.5, title_fs=8.8, body_fs=7.4)
 
     arrow(13.25, 49, 19.5, 42.5)
     arrow(37.25, 49, 31.0, 42.5)
@@ -59,8 +59,8 @@ def make_figure1_cohort_flow(m, out_path):
     arrow(62.5, 49, 62.5, 42.5, col="#d66c40")
     arrow(86.75, 49, 86.75, 42.5, col="#15803d")
 
-    box(2.5, 4, 95.0, 15, "Excluded External Public Datasets After Formal Eligibility & Anti-Leakage Audit (See Supplementary Table S1)", [
-        "- Harvard-GF validation: permanently withheld (published audit confirmed 22 exact cross-release duplicates with GDP)",
+    box(2.5, 4, 95.0, 15, "Excluded External Public Datasets After Formal Eligibility & Match Audit (See Supplementary Table S1)", [
+        "- Harvard-GF validation: permanently withheld (published audit found 22 exact 52-pt TD/MD matches with GDP)",
         "- GRAPE (ZJU-2): Cirrus 5 global summaries (Mean/S/N/I/T) + Octopus G1 (61 pts) -- lacks 8/16/2D OCT & HFA 24-2 grid",
         "- UWHVF (28,943 VFs, no OCT) | HYGD (fundus photo only) | REFUGE / PAPILA / OCTID (no paired 24-2 pointwise TD)",
     ], fc="#fef2f2", ec="#b91c1c", title_col="#991b1b", lw=1.2, title_fs=9.1, body_fs=7.8)
@@ -134,7 +134,7 @@ def make_figure2_synthesis(m, out_path):
     ax = axes[1, 0]
     q_keys = ("upper_nasal_central", "upper_temporal_central", "lower_nasal_central", "lower_temporal_central")
     q_labels = ("Upper Nasal", "Upper Temporal", "Lower Nasal", "Lower Temporal")
-    q_models = (("ring8_pointwise", "Ring-8 pointwise TD (97.6% UN share)", "#38445c"), ("ring8_direct", "Ring-8 direct logit (70.0% UN share)", "#64937d"), ("fullmap_cnn_direct", "2D CNN full-map (44.5% UN share)", "#d66c40"))
+    q_models = (("ring8_pointwise", "Ring-8 pointwise TD (97.6% UN share)", "#38445c"), ("ring8_direct", "Ring-8 direct logit (70.0% UN share)", "#64937d"), ("fullmap_cnn_direct", "2D CNN full-map seed 0 (44.5% UN share)", "#d66c40"))
     qx = np.arange(len(q_keys))
     qw = 0.25
     for idx, (mkey, mlabel, mcol) in enumerate(q_models):
@@ -225,7 +225,7 @@ def make_figure3_mechanism(m, out_path):
     ax.set_yticklabels([x[0] for x in occ_items], fontsize=8.3)
     ax.set_xlim(0, 12.2)
     ax.set_xlabel("Mean central AUC drop when occluded (x100)", fontsize=9.2)
-    ax.set_title("B. Spatial occlusion attribution", loc="left", fontweight="bold", fontsize=10.3)
+    ax.set_title("B. Spatial occlusion perturbation", loc="left", fontweight="bold", fontsize=10.3)
     un_drop = -occ["lower_half"]["delta_per_zone_auc"]["upper_nasal_central"] * 100
     ax.text(5.2, 0.35, f"Opposite-hemifield drop:\nlower_half -> UN_central: -{un_drop:.1f}", fontsize=7.8, color="#7c2d12", bbox=dict(boxstyle="round,pad=0.3", facecolor="#fff7ed", edgecolor="#fdba74"))
     ax.spines[["top", "right"]].set_visible(False)
@@ -248,7 +248,7 @@ def make_figure3_mechanism(m, out_path):
 
     ax.axhline(0.50, color="#cbd5e1", linestyle=":", lw=1.0)
     ax.bar(sx - sw / 2, r8_aucs, width=sw, color="#38445c", label="Ring-8 pointwise TD", yerr=[r8_lo, r8_hi], capsize=3.2, error_kw={"ecolor": "#0f172a", "lw": 1.1})
-    ax.bar(sx + sw / 2, cn_aucs, width=sw, color="#d66c40", label="2D CNN full-map", yerr=[cn_lo, cn_hi], capsize=3.2, error_kw={"ecolor": "#0f172a", "lw": 1.1})
+    ax.bar(sx + sw / 2, cn_aucs, width=sw, color="#d66c40", label="2D CNN full-map (seed 0)", yerr=[cn_lo, cn_hi], capsize=3.2, error_kw={"ecolor": "#0f172a", "lw": 1.1})
     for i, s in enumerate(strata):
         diff = md_rec[s]["contrasts"]["fullmap_cnn_direct_minus_ring8_pointwise"]["mean_central_auc_diff"]
         top_y = max(r8_aucs[i] + r8_hi[i], cn_aucs[i] + cn_hi[i]) + 0.015

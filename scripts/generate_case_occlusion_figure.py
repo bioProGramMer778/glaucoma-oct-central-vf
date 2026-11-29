@@ -3,7 +3,7 @@
 import json
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, Rectangle
+from matplotlib.patches import Circle
 import numpy as np
 import torch
 
@@ -104,7 +104,7 @@ def main():
     picks = [
         ("Case A: Mild glaucoma (MD >= -6 dB)\n2D CNN detected, Ring-8 missed", pick_a),
         ("Case B: Non-upper-nasal defect\n2D CNN detected, Ring-8 missed", pick_b),
-        ("Case C: Shared structural ceiling\nMissed by both 2D CNN and Ring-8", pick_c),
+        ("Case C: Shared miss (illustrative)\nMissed by both 2D CNN and Ring-8", pick_c),
     ]
 
     fig, axes = plt.subplots(3, 3, figsize=(13.2, 11.6), constrained_layout=True)
@@ -175,15 +175,15 @@ def main():
             pt_zn = f"{'upper' if py > 0 else 'lower'}_{'temporal' if px > 0 else 'nasal'}_{'central' if (px * px + py * py) <= 144 else 'peripheral'}"
             if pt_zn == zn:
                 ax3.scatter([px], [py], s=295, facecolors="none", edgecolors="#d66c40", linewidths=2.0, zorder=5)
-        ax3.add_patch(Rectangle((-12, -12), 24, 24, fill=False, edgecolor="#146e9c", lw=1.6, linestyle="--", zorder=2))
+        ax3.add_patch(Circle((0, 0), 12.0, fill=False, edgecolor="#146e9c", lw=1.6, linestyle="--", zorder=2))
         ax3.axhline(0, color="#64748b", lw=0.8, alpha=0.7)
         ax3.axvline(0, color="#64748b", lw=0.8, alpha=0.7)
         ax3.set(xlim=(-30.5, 25.5), ylim=(-29.0, 25.0), aspect="equal")
         if row_idx == 0:
-            ax3.set_title("C. Measured 24-2 TD (dB; dashed <=12 deg)", fontsize=10.5, fontweight="bold", pad=8)
+            ax3.set_title("C. Measured 24-2 TD (dB; dashed circle r <= 12 deg)", fontsize=10.5, fontweight="bold", pad=8)
         if row_idx == 2:
             ax3.set_xlabel("VF coordinate (deg, temporal +)", fontsize=9)
-        status_str = f"CNN pct={pct_cnn[i_eye, j_c] * 100:.1f}% ({'HIT' if c_cnn[i_eye, j_c] >= thr_cnn else 'MISS'}) | Ring8 pct={pct_r8[i_eye, j_c] * 100:.1f}% ({'HIT' if c_ring8[i_eye, j_c] >= thr_ring8 else 'MISS'})"
+        status_str = f"CNN score pct={pct_cnn[i_eye, j_c] * 100:.1f}% ({'HIT' if c_cnn[i_eye, j_c] >= thr_cnn else 'MISS'}) | Ring8 score pct={pct_r8[i_eye, j_c] * 100:.1f}% ({'HIT' if c_ring8[i_eye, j_c] >= thr_ring8 else 'MISS'})"
         ax3.text(-2.0, -27.4, status_str, ha="center", va="bottom", fontsize=7.6, color="#0f172a", bbox=dict(boxstyle="round,pad=0.24", facecolor="#f8fafc", alpha=0.95, edgecolor="#cbd5e1"))
         fig.colorbar(sc, ax=ax3, fraction=0.044, pad=0.02).ax.tick_params(labelsize=7.5)
 

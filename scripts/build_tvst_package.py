@@ -332,37 +332,35 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
             "field (VF) localization under controlled central false-positive (FP) burden."
         ),
         "Methods": (
-            f"Using non-overlapping public cohorts, 851 eyes formed a 5-fold development set, "
-            f"{s3['eyes']} Harvard-GF eyes ({s3['central_positives']:,} central positives <=12 deg; "
-            f"{s3['peripheral_positives']:,} peripheral positives >12 deg) formed the held-out set, "
-            f"and {s3_iu['eyes']} Indiana Spectralis eyes ({s3_iu['central_positives']} central positives) "
-            "tested cross-device transfer. Positive regions required >=2 adjacent points from a "
-            ">=3-point hemifield cluster (total deviation <= -6 dB). Primary endpoint was central "
-            "recall at 0.10 central FP/eye via eye-clustered bootstrap; exploratory models evaluated "
-            "16/40-sector rings, 2D convolutional neural networks (CNNs; 3 seeds + out-of-fold "
-            "Platt scaling), and occlusion controls."
+            f"Public cohorts screened for exact cross-release matches comprised 851 development "
+            f"eyes (973 positive central regions/420 eyes), {s3['eyes']} held-out Harvard-GF eyes "
+            f"({s3['central_positives']:,} positive central regions/{s3['central_positive_eyes']} eyes "
+            f"<=12 deg; {s3['peripheral_positives']:,} peripheral), and {s3_iu['eyes']} Indiana "
+            f"Spectralis eyes ({s3_iu['central_positives']} positive central regions/{s3_iu['central_positive_eyes']} eyes). "
+            "Primary endpoint was central recall at 0.10 central FP/eye via eye-clustered bootstrap; "
+            "exploratory models evaluated 16/40-sector rings, 2D convolutional neural networks (CNNs; "
+            "3 seeds), within-eye concordance, and area under the receiver operating characteristic curve (AUC)."
         ),
         "Results": (
-            f"At whole-field 0.50 FP/eye, regional calibration gained illusory central recall "
-            f"(+17.50 percentage points [pp]) by shifting central FP (+0.220/eye) and losing peripheral "
-            f"recall (-21.28 pp). At 0.10 central FP/eye, calibration ({_pct(s3['models']['calibrated_direct']['central_recall_at_0.10_central_false_areas_per_eye'])}) "
-            f"trailed ridge regression ({_pct(s3['models']['raw_td']['central_recall_at_0.10_central_false_areas_per_eye'])}), "
-            f"and denser rings added <=0.43 pp (Harvard) or 0.00 pp (Indiana 16-sector, "
-            f"{_pct(r2b_iu['models']['sector24_pointwise']['central_recall_at_0.10_central_false_areas_per_eye'])}). "
-            f"Conversely, 3-seed 2D CNN ensemble achieved {_pct(r2a['models']['cnn_ens3']['central_recall_at_0.10_central_false_areas_per_eye'])} "
-            f"({_pp(r2a['contrasts']['cnn_ens3_minus_ring8_pointwise']['central_recall_0.10_diff'])} pp; central AUC "
-            f"{r2a['models']['cnn_ens3']['mean_central_per_zone_auc']:.3f} vs "
-            f"{s5m['models']['ring8_pointwise']['mean_central_per_zone_auc']:.3f}), balanced alerts "
-            "(upper-nasal 97.6% to 47.7%), improved mild-glaucoma AUC (0.616 vs 0.538), yet "
-            "plateaued near 62% within-eye concordance."
+            "At whole-field 0.50 FP/eye, calibration raised central FP burden (+0.296/eye same-model; "
+            "+0.220 vs ridge) with peripheral recall loss (-28.23; -21.28 percentage points [pp]). "
+            f"At 0.10 central FP/eye, calibrated direct logistic ({_pct(s3['models']['calibrated_direct']['central_recall_at_0.10_central_false_areas_per_eye'])}) "
+            f"trailed direct logistic ({_pct(s3['models']['direct_region']['central_recall_at_0.10_central_false_areas_per_eye'])}) "
+            f"and pointwise ridge ({_pct(s3['models']['raw_td']['central_recall_at_0.10_central_false_areas_per_eye'])}); "
+            "denser rings changed recall by +0.43 pp (Harvard) and 0.00 pp (Indiana, 95% CI -7.14 to +29.41). "
+            f"Three-seed CNN ensemble reached {_pct(r2a['models']['cnn_ens3']['central_recall_at_0.10_central_false_areas_per_eye'])} "
+            f"({_pp(r2a['contrasts']['cnn_ens3_minus_ring8_pointwise']['central_recall_0.10_diff'])} pp vs ridge; "
+            f"mean central AUC {r2a['models']['cnn_ens3']['mean_central_per_zone_auc']:.3f} vs "
+            f"{s5m['models']['ring8_pointwise']['mean_central_per_zone_auc']:.3f}), yet within-eye concordance "
+            "stayed 62.17% vs 62.64% (direct)."
         ),
         "Conclusions": (
-            "Circumpapillary rings hit an anatomical ceiling across devices, whereas wide-field "
-            "2D CNNs extract spatial signal bounded by missing macular imaging."
+            "Peripapillary and wide-field RNFL CNNs yield modest central sensitivity without "
+            "outperforming direct regression or non-spatial summaries on within-eye central ranking."
         ),
         "Translational Relevance": (
-            "Controlling central FP burden prevents false screening claims from routine peripapillary "
-            "OCT and confirms that macular OCT and 10-2 testing remain essential in early central glaucoma."
+            "Reporting separate central FP burden and transferred fixed cutoffs prevents whole-field "
+            "redistribution artifacts when evaluating routine RNFL scans for central glaucoma."
         ),
     }
     abstract_word_count = sum(_count_words(f"{k}: {v}") for k, v in abs_parts.items())
@@ -373,7 +371,7 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
         [
             ("Glaucomatous neurodegeneration involving the central 10 to 12 degrees of visual fixation disproportionately impairs reading fluency, facial recognition, mobility, and vision-related quality of life even during nominally early disease.", "plain"),
             ("1,2", "sup"),
-            (" Clinical structure-function studies demonstrate that conventional 6-degree-spaced 24-2 perimetry contains only four test locations inside the central 8 degrees and frequently misses early macular defects confirmed on denser 10-2 visual field (VF) testing.", "plain"),
+            (" Clinical structure-function studies demonstrate that conventional 6-degree-spaced 24-2 perimetry contains only four test locations strictly inside the radial 12-degree central zone centered near fixation (plus sparse adjacent paracentral loci) and frequently misses early macular defects confirmed on denser 10-2 visual field (VF) testing.", "plain"),
             ("3,4", "sup"),
         ],
         [
@@ -383,76 +381,83 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
             ("10-15", "sup"),
         ],
         [
-            ("Translating cohort-level summary accuracy (such as pointwise mean absolute error [MAE] or correlation) into trustworthy single-eye localization of focal central VF defects, however, remains vulnerable to three underappreciated methodological pitfalls. First, global disease severity confounding rewards models that rank overall glaucomatous stage rather than intra-eye spatial topography. Second, under conventional whole-field false-positive (FP) budgets, regional percentile calibration or location priors can shift central score distributions upward -- artificially inflating apparent central sensitivity strictly by migrating false alarms from peripheral quadrants into central quadrants. Third, routine clinical and AI summaries collapse two-dimensional (2D) wide-field RNFL maps onto thin circumpapillary circle scans or 8 to 12 coarse sectors that discard over 70% of mapped pixels, potentially losing pre-peripapillary arcuate geometry.", "plain"),
+            ("Translating cohort-level summary accuracy (such as pointwise mean absolute error [MAE] or correlation) into trustworthy single-eye localization of focal central VF defects, however, remains vulnerable to three underappreciated methodological pitfalls. First, global disease severity confounding rewards models that rank overall glaucomatous stage rather than intra-eye spatial topography. Second, under conventional whole-field false-positive (FP) budgets, regional percentile calibration or location priors can shift central score distributions upward -- inflating apparent central sensitivity strictly by migrating false alarms from peripheral quadrants into central quadrants. Third, routine clinical and AI summaries collapse two-dimensional (2D) wide-field RNFL maps onto thin circumpapillary circle scans or 8 to 12 coarse sectors that omit over 70% of mapped pixels, potentially losing pre-peripapillary arcuate geometry.", "plain"),
         ],
         [
-            ("To disentangle genuine localized structural signal from evaluation artifacts across multiple centers and OCT devices, we assembled 1,888 quality-controlled (QC) glaucoma eyes from three public cohorts under explicit cross-release duplication auditing. We first executed locked validation analyses assessing severity-matched pair discrimination, equal-capacity Jansonius fiber-bundle projection, and central regional detection at a strict budget of 0.10 central FP regions per eye, alongside external Spectralis circle-scan transfer and repeat-VF reproducibility. We then conducted exploratory mechanistic reanalyses comparing circumpapillary angular ring expansion (16 and 40 features) against a wide-field 2D spatial-preserving convolutional neural network (CNN) evaluated across multiple random seeds, out-of-fold Platt scaling, spatial occlusion probes, and Mean Deviation (MD) severity strata.", "plain"),
+            ("To disentangle genuine localized structural signal from evaluation artifacts across multiple centers and OCT devices, we assembled 1,888 quality-controlled (QC) glaucoma eyes from three public cohorts under automated cross-release match screening. We first documented the chronology of locked validation analyses assessing severity-matched pair discrimination (n = 410 eyes), equal-capacity Jansonius fiber-bundle projection (n = 440 eyes), and central regional detection at a locked budget of 0.10 central FP regions per eye on 997 held-out eyes, alongside external Spectralis circle-scan transfer (n = 40 eyes) and descriptive whole-field FP redistribution. We then performed exploratory mechanistic reanalyses reusing the same 997 held-out eyes to test circumpapillary angular ring expansion against a wide-field 2D spatial-preserving convolutional neural network (CNN) across random seeds, out-of-fold (OOF) Platt scaling, spatial occlusion perturbations, within-eye quadrant ranking, and Mean Deviation (MD) severity strata.", "plain"),
         ],
     ]
 
     methods_sub1 = [
         [
-            ("Because all analyses exclusively reused fully de-identified, publicly released multimodal datasets (Harvard-GDP, Harvard-GF, and Indiana University Nerve Fiber Layer Perimetry), institutional review board oversight and written informed consent were obtained by the original dataset custodians in accordance with the Declaration of Helsinki, and secondary analysis required no additional patient recruitment. Source records underwent staged overlap screening and objective OCT QC requiring an identifiable optic-disc center and >=50% valid pixel coverage across all 32 ring subsectors (Table 1; Figure 1).", "plain"),
+            ("Because all analyses exclusively reused fully de-identified, publicly released multimodal datasets (Harvard-GDP, Harvard-GF, and Indiana University Nerve Fiber Layer Perimetry), institutional review board oversight and written informed consent were obtained by the original dataset custodians in accordance with the Declaration of Helsinki, and secondary analysis required no additional patient recruitment. Source records underwent staged exact-match screening and objective OCT QC requiring an identifiable optic-disc center (<=36 px from center) and >=50% valid pixel coverage across all 32 ring subsectors (Table 1; Figure 1).", "plain"),
         ],
         [
-            ("From Harvard-GDP (1,000 public records; 443 glaucoma-positive; 225x225 RNFL thickness maps paired with 52-point Humphrey 24-2 TD and MD), 411 glaucoma eyes passed QC (excluding 18 for insufficient ring coverage and 14 for unresolved disc center); all 1,000 source records were additionally retained as the anti-leakage reference pool.", "plain"),
+            ("From Harvard-GDP (1,000 public records; 443 glaucoma-positive; 225x225 RNFL thickness maps paired with 52-point Humphrey 24-2 TD and MD), 411 glaucoma eyes passed QC (excluding 18 for insufficient ring coverage and 14 for unresolved disc center); all 1,000 source records were additionally retained as the reference match-screening pool.", "plain"),
             ("16", "sup"),
-            (" From Harvard-GF (200x200 RNFL maps verified by ZIP CRC checksums), the official validation split was permanently withheld because an independent audit established 22 exact image/VF duplicates overlapping with Harvard-GDP.", "plain"),
-            ("17,18", "sup"),
-            (f" Screening Harvard-GF test (489 glaucoma records) and previously untouched Harvard-GF training (1,083 glaucoma records) for exact 52-point TD matches and demographic-plus-thickness duplicates against all earlier records yielded 0 detected matches. QC retained 440 GF test eyes (excluding 32 ring coverage, 17 disc center; 1,626 positive regions, 522 central) and {s3['eyes']} GF training eyes (excluding 63 ring coverage, 23 disc center; {s3['central_positives']} central positive regions from {s3['central_positive_eyes']} eyes and {s3['peripheral_positives']} peripheral positive regions). Following Stage 2 evaluation, GDP and GF test were merged into a source-stratified 5-fold development cohort (851 eyes; 973 central positives from 420 eyes).", "plain"),
+            (" For Stage 1 pilot development (245 eyes) and holdout evaluation (165 eyes), 1 QC-passed glaucoma eye (data_0762, alongside 2 non-glaucoma checks) had already been excluded during initial technical prototyping, leaving 410 GDP eyes in Stage 1 while all 411 QC-passed GDP eyes entered Stages 2 to 6. Within Harvard-GF (200x200 RNFL maps verified by ZIP CRC checksums), source release documentation specifies one-eye-per-subject sampling,", "plain"),
+            ("17", "sup"),
+            (" whereas published audits discovered 22 exact 52-point TD and MD matches between Harvard-GDP and Harvard-GF validation (without verifying voxel-level OCT identity).", "plain"),
+            ("18", "sup"),
+            (f" Accordingly, Harvard-GF validation was permanently withheld. Before model fitting, automated match screening (src/octvf/datasets.py) compared Harvard-GF test (489 glaucoma records) and Harvard-GF training (1,083 glaucoma records) against earlier splits using exact 52-point TD equality and joint age/sex/MD/summary-RNFL matching, detecting 0 exact matches. Because cross-release participant identifiers are unavailable in public releases, however, same-patient or same-eye overlap acquired at a separate clinical visit between Harvard-GDP and Harvard-GF cannot be definitively ruled out. QC retained 440 GF test eyes (excluding 32 ring, 17 disc; 1,626 positive regions, 522 central) and {s3['eyes']} GF training eyes (excluding 63 ring, 23 disc; {s3['central_positives']} positive central regions across {s3['central_positive_eyes']} eyes and {s3['peripheral_positives']} positive peripheral regions). Following Stage 2 evaluation, GDP and GF test were merged into a release-stratified 5-fold development cohort (851 eyes; 973 positive central regions across 420 eyes), reserving GF training strictly untouched until Stage 3 lock-in.", "plain"),
         ],
         [
-            (f"External cross-device transfer was evaluated in the Indiana University NFL Perimetry cohort (Heidelberg Spectralis 768-point circumpapillary circle scans paired with 24-2 pointwise TD, PD, and longitudinal repeat VFs).", "plain"),
+            (f"External cross-device 1D transfer was evaluated in the Indiana University NFL Perimetry cohort (Heidelberg Spectralis 768-point circumpapillary circle scans paired with 24-2 pointwise TD, PD, and longitudinal repeat VFs).", "plain"),
             ("19", "sup"),
-            (f" Requiring adult primary glaucoma/suspect (PWG), one eye per subject, and OCT-VF interval <=90 days yielded {s3_iu['eyes']} eyes (18 same-day; median interval 5 days) with {s3_iu['central_positives']} central TD-positive regions across {s3_iu['central_positive_eyes']} eyes ({s3_iu['TD_PD_regional_agreement']['TD_PD_joint_central_regions']}/15 concordant with identically defined PD defects). Right/left eye laterality of 768-point Spectralis B-scans was verified and converted into 8 and 16 standard sectors strictly against vendor 6-sector RNFL averages (median sector disagreement 0.25 and 0.23 um for right and left eyes), completely blinded to all VF outcomes. Additional external datasets (GRAPE, UWHVF, HYGD, REFUGE, PAPILA, OCTID) failed eligibility during formal screening due to absent paired OCT, absent pointwise 24-2 TD matrices, or summary-only OCT release (Supplementary Table S1).", "plain"),
+            (f" Requiring adult primary glaucoma/suspect (PWG), one eye per subject, scan quality >=20, and OCT-VF interval <=90 days yielded {s3_iu['eyes']} eyes (18 same-day; median interval 5 days) with {s3_iu['central_positives']} positive central TD regions across {s3_iu['central_positive_eyes']} eyes ({s3_iu['TD_PD_regional_agreement']['TD_PD_joint_central_regions']}/15 concordant with identically defined PD defects). Right/left eye laterality of 768-point Spectralis B-scans was verified and converted into 8 and 16 standard sectors strictly against vendor 6-sector RNFL averages (median sector disagreement 0.25 and 0.23 um for right and left eyes), completely blinded to all VF outcomes. Additional external datasets (GRAPE, UWHVF, HYGD, REFUGE, PAPILA, OCTID) failed eligibility during formal screening due to absent paired OCT, absent pointwise 24-2 TD matrices, or summary-only OCT release (Supplementary Table S1).", "plain"),
         ],
     ]
 
     methods_sub2 = [
         [
-            ("After removing the 2 physiological blind-spot locations, the remaining 52 Humphrey 24-2 coordinates were referenced to fixation (temporal and superior positive) and divided into 8 anatomical-functional regions: 4 central zones (eccentricity <=12 deg: upper_nasal_central, upper_temporal_central, lower_nasal_central, lower_temporal_central) and 4 peripheral zones (>12 deg). Within each hemifield independently, pointwise TD <= -6 dB locations were connected via 6-degree horizontal/vertical adjacency, retaining clusters of >=3 points; a region was labeled positive when it contained at least 2 adjacent points from a qualifying cluster.", "plain"),
+            ("After removing the 2 physiological blind-spot locations, the remaining 52 Humphrey 24-2 coordinates were referenced to fixation (temporal and superior positive) and divided into 8 anatomical-functional regions: 4 central zones defined radially (eccentricity r <= 12 deg; 3 test points per quadrant spanning (+-3, +-3), (+-3, +-9), and (+-9, +-3) deg, excluding (+-9, +-9) deg at 12.73 deg: upper_nasal_central, upper_temporal_central, lower_nasal_central, lower_temporal_central) and 4 peripheral zones (r > 12 deg, 10 points per quadrant). Within each hemifield independently, pointwise TD <= -6 dB locations were connected via 6-degree horizontal/vertical adjacency, retaining clusters of >=3 points; a region was labeled positive when it contained at least 2 adjacent points from a qualifying cluster.", "plain"),
         ],
         [
-            ("Measured VF indices (MD, TD, PD) were never provided as model inputs; all feature standardization, penalty selection, Platt scaling, and neural network early stopping were fitted strictly within the 851-eye development 5-fold splits (fixed SEED = 20261129). Five model tiers were investigated in sequence: (1) Stage 1-2 linear pointwise TD ridge regression baselines (alpha = 100) comparing 8 coarse sectors (r in [55, 85) px), 40-feature rings (8 coarse + 32 local radial-angular residuals, local_penalty = 64), population Jansonius nerve-fiber-bundle projection (anatomy), equal-capacity straight-line geometry (geometry), hemifield-mismatched controls (wrong_map), global mean RNFL (global_oct), and location priors without OCT (position_only); (2) Stage 3 direct L2 logistic regression (direct_region) and regional negative-reference percentile calibration (calibrated_direct, calibrated_td); (3) Stage 4 cross-device angular granularity expansion constructing 24-dim compatible vectors (8 coarse sectors + 16 fine 22.5-deg angular residuals, sector24) extracted identically from Harvard rings and Indiana 768-point circle scans; (4) Stage 5 wide-field 72-dim multi-ring polar representations (r in [40, 112) px) and 2D spatial-preserving CNNs (FullMapRNFLNet); and (5) Part 2A multi-seed stability and leak-free out-of-fold Platt probability scaling.", "plain"),
+            ("Measured VF indices (MD, TD, PD) were excluded from all OCT model inputs; only the non-spatial Stage 1 empirical MD template (md_reference) explicitly used measured MD as a severity-only reference comparator. All feature standardization, L2 penalties, negative-reference empirical distributions, Platt scaling, and CNN early stopping were fitted strictly inside the 851-eye development 5-fold splits (fixed SEED = 20261129). Five model tiers were investigated: (1) Stage 1-2 pointwise TD ridge regression baselines (alpha = 100) comparing 8 coarse sectors (r in [55, 85) px), 40-feature rings (8 coarse + 32 local radial-angular residuals, local_penalty = 64), population Jansonius bundle projection (anatomy), equal-capacity straight-line geometry (geometry), hemifield-mismatched controls (wrong_map), global mean RNFL (global_oct), and location priors without OCT (position_only); (2) Stage 3 direct L2 logistic regression (direct_region) and regional negative-reference percentile calibration (calibrated_direct, calibrated_td); (3) Stage 4 cross-device angular expansion constructing 24-dim compatible vectors (8 coarse sectors + 16 fine 22.5-deg angular residuals, sector24) extracted identically from Harvard rings and Indiana 768-point circle scans; (4) Stage 5 wide-field 72-dim multi-ring polar representations (r in [40, 112) px) and 2D spatial-preserving CNNs (FullMapRNFLNet); and (5) Part 2A multi-seed stability and OOF Platt scaling.", "plain"),
         ],
         [
-            ("FullMapRNFLNet resampled the disc-centered [-108, +108] px field onto a dual-channel 2x32x32 tensor (z-scored valid RNFL thickness using outer-fold training statistics + binary valid-pixel mask, covering 100% of the field) without horizontal or vertical flip augmentation so quadrant orientation remained intact. Three 3x3 Conv2d-BatchNorm2d-ReLU blocks (2->16->32->32 channels) interleaved with two 2x2 MaxPool2d layers fed an AdaptiveAvgPool2d((4,4)) spatial grid, Dropout(0.35), and Linear(512, 8) predicting logits for all 8 regions jointly (PyTorch 2.4.1, BCEWithLogitsLoss, AdamW lr = 1e-3, weight_decay = 2e-2, cosine annealing T_max = 45 epochs, inner 15% stratified validation 8-zone AUC early stopping). Three independent random seeds (20261129, 20261130, 20261201) formed the 3-seed logit ensemble (cnn_ens3), alongside leak-free per-region Platt logistic scalers fitted strictly on development out-of-fold logits (cnn_seed0_platt, cnn_ens3_platt).", "plain"),
+            ("FullMapRNFLNet resampled the disc-centered [-108, +108] px field onto a dual-channel 2x32x32 tensor (z-scored valid RNFL thickness using outer-fold training statistics + binary valid-pixel mask, covering 100% of the field) without horizontal or vertical flip augmentation so quadrant orientation remained intact. Three 3x3 Conv2d-BatchNorm2d-ReLU blocks (2->16->32->32 channels) interleaved with two 2x2 MaxPool2d layers fed an AdaptiveAvgPool2d((4,4)) spatial grid, Dropout(0.35), and Linear(512, 8) predicting logits for all 8 regions jointly (PyTorch 2.4.1, BCEWithLogitsLoss, AdamW lr = 1e-3, weight_decay = 2e-2, cosine annealing T_max = 45 epochs, inner 15% stratified validation 8-zone area under the receiver operating characteristic curve [AUC] early stopping). Three independent random seeds (20261129, 20261130, 20261201) formed the 3-seed logit ensemble (cnn_ens3), quantifying training-run variability rather than independent external validation, alongside per-region Platt logistic scalers fitted strictly on development OOF logits (cnn_seed0_platt, cnn_ens3_platt).", "plain"),
             ("20", "sup"),
-            (" Four mechanistic controls probed missing-pixel geometry leakage (fullmap_cnn_mask_only), 22 non-spatial full/hemifield summary statistics (fullmap_global_stats_direct), independent within-hemifield pixel scrambling (fullmap_cnn_hemifield_scrambled), and systematic annular (r < 40, 40 <= r < 55, 55 <= r < 85, r >= 85 px), hemifield, and sliding 5x5-patch occlusion perturbations.", "plain"),
+            (" Four exploratory perturbation arms probed valid-pixel mask geometry alone (fullmap_cnn_mask_only), 22 non-spatial summary statistics (fullmap_global_stats_direct), within-hemifield pixel scrambling (fullmap_cnn_hemifield_scrambled), and annular (r < 40, 40 <= r < 55, 55 <= r < 85, r >= 85 px), hemifield, and sliding 5x5-patch occlusion sensitivity.", "plain"),
         ],
     ]
 
     methods_sub3 = [
         [
-            ("The pre-specified locked central endpoint (Stage 3) was central regional detection rate (sensitivity) at a strict budget of 0.10 central FP regions per eye via free-response ROC (FROC) interpolation", "plain"),
+            ("Prior to unblinding the 997 held-out Harvard-GF training eyes on November 29, 2026 (parameters locked in configs/study_config.yaml and experiments/04_stage3_central_localization.py), Stage 3 pre-specified central regional detection rate (sensitivity) at 0.10 central FP regions per eye via free-response ROC (FROC) interpolation", "plain"),
             ("21", "sup"),
-            (" alongside discrete threshold-enumeration verification. To demonstrate FP redistribution, whole-field budgets (0.25, 0.50, 1.00 FP/eye), fixed development-threshold migration (transferring dev 0.10/eye cutoffs without validation tuning), within-eye discordant-quadrant accuracy, within-eye central 4-quadrant ranking concordance (across eyes containing both positive and negative central regions), and MD-stratified AUC (mild MD >= -6 dB, moderate -12 <= MD < -6 dB, severe MD < -12 dB) were quantified. All 95% confidence intervals (CIs) used eye-clustered paired nonparametric bootstrap (4,000 replicates in Stage 3 sensitivity, Stage 4, Stage 5, and Part 2A/2B) to respect intra-eye correlation", "plain"),
+            (" as the locked primary endpoint, comparing calibrated_direct against pointwise ridge (raw_td) and uncalibrated direct_region. Because interpolated FROC operating points derive thresholds from evaluation-set negative scores, we explicitly separated them from unrefitted fixed development-threshold transfer (applying fixed 851-eye dev 0.10/eye cutoffs without test-label tuning). Whole-field FP burden sweeps (0.25, 0.50, 1.00 FP/eye) were conducted as descriptive follow-up analyses after initial Stage 3 evaluation. Stages 4 to 6 (including Part 2A 3-seed CNNs, MD strata [mild MD >= -6 dB, moderate -12 <= MD < -6 dB, severe MD < -12 dB], and within-eye central 4-quadrant ranking concordance across mixed eyes) represent exploratory reanalyses reusing the same 997 held-out eyes without formal multiplicity adjustment. All 95% confidence intervals (CIs) used paired nonparametric bootstrap resampling to respect pairing or intra-eye correlation", "plain"),
             ("22", "sup"),
-            (" in accordance with TRIPOD+AI reporting standards.", "plain"),
+            (" -- specifically 20,000 pair resamples in Stage 1, 2,000 eye-clustered resamples in Stage 2 and the locked Stage 3 primary contrast, and 4,000 eye-clustered resamples in the descriptive Stage 3 redistribution analysis and Stages 4 to 6 -- aligned with TRIPOD+AI reporting standards.", "plain"),
             ("23", "sup"),
-            (f" Complete reproducible scripts, environment manifests, and verified summary JSONs are openly archived at {REPO_URL}.", "plain"),
+            (f" Complete executable code and verified audit outputs are archived at {REPO_URL}.", "plain"),
         ],
     ]
 
     s4c = s4["primary_metric_contrasts_at_0.10_central_fp"]
+    s5_c_dir = s5m["ablation_contrasts"]["fullmap_cnn_direct_minus_ring8_direct"]
+    s5_rk = s5m["within_eye_central_ranking"]["models"]
+    s5_rk_c = s5m["within_eye_central_ranking"]["contrasts"]
+    iu8_pct = _pct(r2b_iu["models"]["sector8_pointwise"]["central_recall_at_0.10_central_false_areas_per_eye"])
     sel = cases["selected_cases"]
     results_text = {
         "3.1": [
             (
                 f"In the Stage 1 severity-matched holdout pilot (58 pairs from 165 QC-passed Harvard-GDP eyes: "
-                f"50 opposite-hemifield pairs, 8 same-hemifield pairs differing in eccentricity; Supplementary Table S2), "
+                f"50 opposite-hemifield pairs, 8 same-hemifield pairs differing in eccentricity; 20,000 pair bootstraps; Supplementary Table S2), "
                 f"8-sector ridge correctly identified {s1['pairs_all']['sector']['wins']}/58 "
                 f"({_pct(s1['pairs_all']['sector']['accuracy'], 1)}; 52-point MAE {s1['per_eye_holdout']['sector']['mae_dB']:.2f} dB) "
                 f"compared with {s1['pairs_all']['local']['wins']}/58 ({_pct(s1['pairs_all']['local']['accuracy'], 1)}; "
                 f"MAE {s1['per_eye_holdout']['local']['mae_dB']:.2f} dB) when adding 32 local ring residuals "
                 f"(difference {_pp(s1['pairs_all']['local_minus_sector']['estimate'], 1)} pp, 95% CI "
                 f"{_ci_pp(s1['pairs_all']['local_minus_sector']['ci95'], 1)}), matching spatial permutation controls "
-                "(43/58, 74.1%). An empirical MD template achieved lower MAE (4.78 dB) yet near-chance pair localization "
-                "(44.8%), confirming that coarse 8-sector thickness captures genuine spatial localization missed by pointwise MAE."
+                "(43/58, 74.1%). The measured-MD comparator (md_reference) achieved lower pointwise MAE (4.78 dB) yet scored "
+                "26.0/58 (44.8% using half-credit scoring from 24 wins and 4 ties), confirming that 8-sector RNFL captures "
+                "within-cohort spatial asymmetry missed by pointwise MAE."
             ),
             (
-                f"In Stage 2 on Harvard-GF test (n = 440 eyes, 1,626 positive regions, 522 central positives; whole-field "
-                f"0.50 FP/eye), equal-capacity population Jansonius bundle mapping ({_pct(s2['models']['anatomy']['recall_at_0.50_false_areas_per_eye'])}; "
+                f"In Stage 2 on Harvard-GF test (n = 440 eyes, 1,626 positive regions, 522 positive central regions; whole-field "
+                f"0.50 FP/eye; 2,000 eye bootstraps), equal-capacity population Jansonius bundle mapping ({_pct(s2['models']['anatomy']['recall_at_0.50_false_areas_per_eye'])}; "
                 f"central 11.11%) yielded no gain over straight-line geometry ({_pct(s2['models']['geometry']['recall_at_0.50_false_areas_per_eye'])}; "
                 f"difference {_pp(s2['differences']['anatomy_minus_geometry']['delta'])} pp, 95% CI "
                 f"{_ci_pp(s2['differences']['anatomy_minus_geometry']['ci95'])}), hemifield-mismatched controls "
@@ -464,151 +469,169 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
         ],
         "3.2": [
             (
-                f"Evaluating held-out Harvard-GF training (n = {s3['eyes']} eyes, {s3['central_positives']} central positives) "
-                f"strictly at 0.10 central FP/eye (Table 2; Figure 2B) demonstrated that calibrated_direct "
-                f"({_pct(s3['models']['calibrated_direct']['central_recall_at_0.10_central_false_areas_per_eye'])}) and calibrated_td "
+                f"Evaluating the locked Stage 3 held-out Harvard-GF training set (n = {s3['eyes']} eyes, {s3['central_positives']} positive central regions across {s3['central_positive_eyes']} eyes) "
+                f"at the empirical 0.10 central FP/eye operating point (Table 2; Figure 2B; 2,000 eye bootstraps) showed that "
+                f"calibrated_direct ({_pct(s3['models']['calibrated_direct']['central_recall_at_0.10_central_false_areas_per_eye'])}) and calibrated_td "
                 f"({_pct(s3['models']['calibrated_td']['central_recall_at_0.10_central_false_areas_per_eye'])}) failed to outperform raw_td "
-                f"pointwise ridge ({_pct(s3['models']['raw_td']['central_recall_at_0.10_central_false_areas_per_eye'])}; primary contrast "
+                f"pointwise ridge ({_pct(s3['models']['raw_td']['central_recall_at_0.10_central_false_areas_per_eye'])}; pre-specified contrast "
                 f"{_pp(s3['primary_metric_contrasts']['calibrated_direct_minus_raw_td']['estimate'])} pp, 95% CI "
-                f"{_ci_pp(s3['primary_metric_contrasts']['calibrated_direct_minus_raw_td']['ci95'])}), while direct_region logistic "
-                f"regression reached {_pct(s3['models']['direct_region']['central_recall_at_0.10_central_false_areas_per_eye'])} "
-                f"({_pp(s3['primary_metric_contrasts']['direct_region_minus_raw_td']['estimate'])} pp vs raw_td, 95% CI "
-                f"{_ci_pp(s3['primary_metric_contrasts']['direct_region_minus_raw_td']['ci95'])}) relative to position_only "
-                f"({_pct(s3['models']['position_only']['central_recall_at_0.10_central_false_areas_per_eye'])}). Applying fixed development "
-                f"thresholds directly without validation refitting yielded {_pct(s3['models']['raw_td']['fixed_threshold_central_recall'])} "
-                f"central recall at {s3['models']['raw_td']['fixed_threshold_central_fp_per_eye']:.3f} central FP/eye for raw_td versus "
+                f"{_ci_pp(s3['primary_metric_contrasts']['calibrated_direct_minus_raw_td']['ci95'])}). Crucially, on the direct same-model comparison, "
+                f"regional calibration reduced direct_region recall from {_pct(s3['models']['direct_region']['central_recall_at_0.10_central_false_areas_per_eye'])} "
+                f"to {_pct(s3['models']['calibrated_direct']['central_recall_at_0.10_central_false_areas_per_eye'])} "
+                f"({_pp(s3['primary_metric_contrasts']['calibrated_direct_minus_direct_region']['estimate'])} pp, 95% CI "
+                f"{_ci_pp(s3['primary_metric_contrasts']['calibrated_direct_minus_direct_region']['ci95'])}), while direct_region differed from raw_td "
+                f"by {_pp(s3['primary_metric_contrasts']['direct_region_minus_raw_td']['estimate'])} pp (95% CI "
+                f"{_ci_pp(s3['primary_metric_contrasts']['direct_region_minus_raw_td']['ci95'])}) versus position_only "
+                f"({_pct(s3['models']['position_only']['central_recall_at_0.10_central_false_areas_per_eye'])}). Transferring fixed 851-eye development "
+                f"thresholds without validation refitting yielded {_pct(s3['models']['raw_td']['fixed_threshold_central_recall'])} "
+                f"central recall at {s3['models']['raw_td']['fixed_threshold_central_fp_per_eye']:.3f} central FP/eye for raw_td, "
+                f"{_pct(s3['models']['direct_region']['fixed_threshold_central_recall'])} at {s3['models']['direct_region']['fixed_threshold_central_fp_per_eye']:.3f} for direct_region, and "
                 f"{_pct(s3['models']['calibrated_direct']['fixed_threshold_central_recall'])} at "
                 f"{s3['models']['calibrated_direct']['fixed_threshold_central_fp_per_eye']:.3f} FP/eye for calibrated_direct."
             ),
             (
-                f"By contrast, under a whole-field 0.50 FP/eye budget, calibrated_direct appeared to surge in central recall "
-                f"({_pct(s3['models']['calibrated_direct']['central_recall_at_0.50_false_areas_per_eye'])} vs "
-                f"{_pct(s3['models']['raw_td']['central_recall_at_0.50_false_areas_per_eye'])}) exclusively because central FP burden "
-                f"more than tripled ({s3['models']['calibrated_direct']['central_fp_at_0.50_false_areas_per_eye']:.3f} vs "
-                f"{s3['models']['raw_td']['central_fp_at_0.50_false_areas_per_eye']:.3f} FP/eye) while peripheral recall fell steeply "
-                f"({_pct(s3['models']['calibrated_direct']['peripheral_recall_at_0.50_false_areas_per_eye'])} vs "
-                f"{_pct(s3['models']['raw_td']['peripheral_recall_at_0.50_false_areas_per_eye'])}; overall 8-zone recall "
-                f"{_pct(s3['models']['calibrated_direct']['all_recall_at_0.50_false_areas_per_eye'])} vs "
-                f"{_pct(s3['models']['raw_td']['all_recall_at_0.50_false_areas_per_eye'])}). Across whole-field budgets of 0.25, 0.50, "
-                "and 1.00 FP/eye (4,000 bootstraps; Figure 2A), calibrated_direct minus raw_td increased central recall by "
-                "+9.69, +17.50, and +26.84 pp solely via central FP shifts of +0.122, +0.220, and +0.422/eye paired with peripheral "
-                "recall losses of -18.00, -21.28, and -28.66 pp. In Indiana external Spectralis testing (n = 40, 15 central positives), "
-                f"raw_td detected 7/15 ({_pct(s3_iu['models']['raw_td']['central_recall_at_0.10_central_false_areas_per_eye'])}, cAUC "
-                f"{s3_iu['models']['raw_td']['mean_central_per_zone_auc']:.3f}) versus calibrated_direct 4/15 "
-                f"({_pct(s3_iu['models']['calibrated_direct']['central_recall_at_0.10_central_false_areas_per_eye'])}; -20.0 pp, 95% CI "
-                f"-50.0 to +15.4); repeat VFs numerically persisted on exact same adjacent pairs in {s3_rep['7_to_90_days']['td']['central_regions_with_same_adjacent_points']}/{s3_rep['7_to_90_days']['td']['evaluable_central_low_regions']} "
-                f"(7-90d, {s3_rep['7_to_90_days']['td']['index_eyes_with_central_low_region']} eyes) and {s3_rep['7_to_180_days']['td']['central_regions_with_same_adjacent_points']}/{s3_rep['7_to_180_days']['td']['evaluable_central_low_regions']} "
+                f"Conversely, in descriptive follow-up sweeps under a whole-field 0.50 FP/eye budget (4,000 eye bootstraps; Figure 2A), "
+                f"calibrated_direct inflated apparent central recall both on the same-model transition (direct_region 0.60% -> calibrated_direct 29.16%, "
+                "+28.56 pp, 95% CI +24.38 to +32.84; central FP 0.007 -> 0.303/eye [+0.296/eye]; peripheral recall 55.77% -> 27.54% "
+                "[-28.23 pp, 95% CI -31.55 to -23.53]) and relative to raw_td (29.16% vs 11.66%, +17.50 pp; central FP 0.303 vs 0.083/eye "
+                "[+0.220/eye]; peripheral recall 27.54% vs 48.82% [-21.28 pp]; all-8 recall 28.04% vs 37.28%). Across whole-field budgets "
+                "of 0.25, 0.50, and 1.00 FP/eye, same-model calibration shifted central recall +15.61, +28.56, and +39.54 pp via central FP shifts "
+                "of +0.155, +0.296, and +0.583/eye (vs +9.69, +17.50, and +26.84 pp and +0.122, +0.220, and +0.422/eye relative to raw_td). "
+                f"In external 1D Spectralis testing (Indiana, n = 40 eyes, 15 positive central regions across 9 eyes), raw_td detected 7/15 "
+                f"({_pct(s3_iu['models']['raw_td']['central_recall_at_0.10_central_false_areas_per_eye'])}, cAUC "
+                f"{s3_iu['models']['raw_td']['mean_central_per_zone_auc']:.3f}) vs calibrated_direct 4/15 "
+                f"({_pct(s3_iu['models']['calibrated_direct']['central_recall_at_0.10_central_false_areas_per_eye'])}; -20.00 pp vs raw_td, 95% CI "
+                f"-50.00 to +15.38), with wide uncertainty reflecting small sample size; repeat VFs numerically persisted on exact same adjacent pairs in "
+                f"{s3_rep['7_to_90_days']['td']['central_regions_with_same_adjacent_points']}/{s3_rep['7_to_90_days']['td']['evaluable_central_low_regions']} "
+                f"(7-90d, {s3_rep['7_to_90_days']['td']['index_eyes_with_central_low_region']} eyes) and "
+                f"{s3_rep['7_to_180_days']['td']['central_regions_with_same_adjacent_points']}/{s3_rep['7_to_180_days']['td']['evaluable_central_low_regions']} "
                 f"(7-180d, {s3_rep['7_to_180_days']['td']['index_eyes_with_central_low_region']} eyes) regions (Supplementary Table S3)."
             ),
         ],
         "3.3": [
             (
-                f"Quadrupling circumpapillary ring resolution on identical Harvard cohorts yielded negligible improvements at 0.10 "
-                f"central FP/eye: 40-feature all_fine scored {_pct(s4['models']['all_fine']['central_recall_at_0.10_central_false_areas_per_eye'])} "
+                f"Quadrupling circumpapillary ring resolution on identical Harvard splits yielded minimal difference at 0.10 "
+                f"central FP/eye (4,000 eye bootstraps): 40-feature all_fine scored {_pct(s4['models']['all_fine']['central_recall_at_0.10_central_false_areas_per_eye'])} "
                 f"(95% CI {_ci_pct(s4['models']['all_fine']['central_recall_at_0.10_ci95'])}) versus 8-sector "
                 f"{_pct(s4['models']['sector']['central_recall_at_0.10_central_false_areas_per_eye'])} (diff "
                 f"{_pp(s4c['all_fine_minus_sector']['estimate'])} pp, 95% CI {_ci_pp(s4c['all_fine_minus_sector']['ci95'])}), leaving "
-                "1,002/1,166 (85.9%) central positives jointly missed and alerts skewed toward upper_nasal_central (45.87%-46.48%). "
-                "Constructing 24-dim cross-device 16-angular-sector features (sector24) added +0.34 pp pointwise and +0.26 pp direct on "
-                "Harvard 997 eyes, and transferred to Indiana Spectralis 768-point circle scans with exact 0.00 pp change for both pointwise "
-                f"(7/15 = {_pct(r2b_iu['models']['sector24_pointwise']['central_recall_at_0.10_central_false_areas_per_eye'])}, cAUC "
+                "1,002/1,166 (85.9%) positive central regions jointly missed with alerts skewed toward upper_nasal_central (45.87%-46.48%). "
+                "Adding 16 fine 22.5-deg angular residuals (sector24) changed recall by +0.34 pp (pointwise) and +0.26 pp (direct) on Harvard 997 eyes. "
+                "On external Indiana Spectralis 768-point circle scans (n = 40 eyes, 15 positive central regions across 9 eyes), 8- vs 16-sector "
+                f"empirical 0.10 cFP/eye recall was {iu8_pct} vs {iu8_pct} (pointwise diff 0.00 pp, imprecise 95% CI -7.14 to +29.41; mean cAUC "
                 f"{r2b_iu['models']['sector24_pointwise']['mean_central_per_zone_auc']:.3f} vs "
-                f"{r2b_iu['models']['sector8_pointwise']['mean_central_per_zone_auc']:.3f}) and direct logistic models (4/15 = "
-                f"{_pct(r2b_iu['models']['sector24_direct']['central_recall_at_0.10_central_false_areas_per_eye'])}, cAUC "
-                f"{r2b_iu['models']['sector24_direct']['mean_central_per_zone_auc']:.3f} vs "
-                f"{r2b_iu['models']['sector8_direct']['mean_central_per_zone_auc']:.3f}) (Table 4; Figure 2D)."
+                f"{r2b_iu['models']['sector8_pointwise']['mean_central_per_zone_auc']:.3f}) and "
+                f"{_pct(r2b_iu['models']['sector8_direct']['central_recall_at_0.10_central_false_areas_per_eye'])} vs "
+                f"{_pct(r2b_iu['models']['sector24_direct']['central_recall_at_0.10_central_false_areas_per_eye'])} "
+                "(direct diff 0.00 pp vs sector8_direct, 95% CI -37.50 to +31.25; sector8_direct vs sector8_pointwise -20.00 pp, "
+                "95% CI -50.00 to +22.73). Notably, equal empirical direct recall in Indiana (4/15 = 26.67%) coexisted with different "
+                "transferred fixed-cutoff alert counts (3 TP / 4 FP [0.100 cFP/eye] for sector8_direct vs 2 TP / 2 FP [0.050 cFP/eye] for sector24_direct) (Table 4; Figure 2D)."
             ),
         ],
         "3.4": [
             (
                 f"Standard rings covered only {_pct(cov['eval_mean_ring_valid_share'], 1)} of valid map pixels on Harvard-GF training "
-                f"(72-dim wide-field polar {_pct(cov['eval_mean_fullpolar_valid_share'], 1)}; 2x32x32 CNN grid 100%). Expanding map "
-                f"coverage via FullMapRNFLNet elevated 0.10 central recall across three independent random seeds (seed0 "
-                f"{_pct(r2a['models']['cnn_seed0']['central_recall_at_0.10_central_false_areas_per_eye'])}, seed1 "
-                f"{_pct(r2a['models']['cnn_seed1']['central_recall_at_0.10_central_false_areas_per_eye'])}, seed2 "
-                f"{_pct(r2a['models']['cnn_seed2']['central_recall_at_0.10_central_false_areas_per_eye'])}; Table 4), with the 3-seed "
+                f"(72-dim wide-field polar {_pct(cov['eval_mean_fullpolar_valid_share'], 1)}; 2x32x32 CNN grid 100%). In exploratory reanalyses "
+                f"on the same 997 eyes (4,000 bootstraps; Table 4), FullMapRNFLNet achieved {_pct(r2a['models']['cnn_seed0']['central_recall_at_0.10_central_false_areas_per_eye'])}, "
+                f"{_pct(r2a['models']['cnn_seed1']['central_recall_at_0.10_central_false_areas_per_eye'])}, and "
+                f"{_pct(r2a['models']['cnn_seed2']['central_recall_at_0.10_central_false_areas_per_eye'])} across three training seeds, with the 3-seed "
                 f"ensemble reaching {_pct(r2a['models']['cnn_ens3']['central_recall_at_0.10_central_false_areas_per_eye'])} (95% CI "
                 f"{_ci_pct(r2a['models']['cnn_ens3']['central_recall_at_0.10_ci95'])}; "
                 f"{_pp(r2a['contrasts']['cnn_ens3_minus_ring8_pointwise']['central_recall_0.10_diff'])} pp vs ring8_pointwise, 95% CI "
                 f"{_ci_pp(r2a['contrasts']['cnn_ens3_minus_ring8_pointwise']['central_recall_0.10_ci95'])}; mean cAUC "
                 f"{r2a['models']['cnn_ens3']['mean_central_per_zone_auc']:.3f} vs "
-                f"{s5m['models']['ring8_pointwise']['mean_central_per_zone_auc']:.3f}; fixed dev threshold "
+                f"{s5m['models']['ring8_pointwise']['mean_central_per_zone_auc']:.3f}; transferred fixed dev cutoff "
                 f"{r2a['models']['cnn_ens3']['fixed_threshold_central_tp_regions']}/{s3['central_positives']} = "
                 f"{_pct(r2a['models']['cnn_ens3']['fixed_threshold_central_recall'])} at "
-                f"{r2a['models']['cnn_ens3']['fixed_threshold_central_fp_per_eye']:.3f} central FP/eye; all-8 recall at 0.50 FP/eye "
-                f"{_pct(r2a['models']['cnn_ens3']['all_recall_at_0.50_false_areas_per_eye'])}). Crucially, high-threshold alert concentration "
-                f"in upper_nasal_central dropped from {_pct(s5m['models']['ring8_pointwise']['quadrant_breakdown_at_emp_0.10']['upper_nasal_share_of_central_alerts'], 1)} "
-                f"(ring8_pointwise) to {_pct(s5m['models']['fullmap_cnn_direct']['quadrant_breakdown_at_emp_0.10']['upper_nasal_share_of_central_alerts'], 1)} "
-                f"(seed 0) and {_pct(r2a['models']['cnn_ens3']['upper_nasal_share_of_central_alerts'], 1)} (ensemble) (Figure 2C)."
+                f"{r2a['models']['cnn_ens3']['fixed_threshold_central_fp_per_eye']:.3f} cFP/eye; all-8 recall at 0.50 FP/eye "
+                f"{_pct(r2a['models']['cnn_ens3']['all_recall_at_0.50_false_areas_per_eye'])}). Compared against the stronger 8-sector comparator "
+                f"(ring8_direct, 14.41%), seed-0 CNN recall differed by {_pp(s5_c_dir['central_recall_0.10_diff'])} pp (95% CI "
+                f"{_ci_pp(s5_c_dir['central_recall_0.10_ci95'])}) while mean cAUC improved by {s5_c_dir['mean_central_auc_diff']:+.3f} "
+                f"(95% CI {_ci_dec(s5_c_dir['mean_central_auc_ci95'])}). High-threshold alert concentration in upper_nasal_central fell from "
+                f"{_pct(s5m['models']['ring8_pointwise']['quadrant_breakdown_at_emp_0.10']['upper_nasal_share_of_central_alerts'], 1)} "
+                f"(ring8_pointwise) and 70.0% (ring8_direct) to {_pct(s5m['models']['fullmap_cnn_direct']['quadrant_breakdown_at_emp_0.10']['upper_nasal_share_of_central_alerts'], 1)} "
+                f"(CNN seed 0) and {_pct(r2a['models']['cnn_ens3']['upper_nasal_share_of_central_alerts'], 1)} (3-seed ensemble) (Figure 2C)."
             ),
             (
-                f"Mechanistic controls and occlusion (Table 3; Figure 3) established three drivers of CNN performance: (1) missing-pixel "
-                f"geometry carried zero meaningful discrimination (mask_only cAUC {s5m['models']['fullmap_cnn_mask_only']['mean_central_per_zone_auc']:.3f}); "
-                f"(2) non-spatial summary stats ({s5m['models']['fullmap_global_stats_direct']['mean_central_per_zone_auc']:.3f}) and "
-                f"within-hemifield pixel scrambling (hemifield_scrambled cAUC {s5m['models']['fullmap_cnn_hemifield_scrambled']['mean_central_per_zone_auc']:.3f}) "
-                f"accounted for roughly 70% of total AUC gain via diffuse hemifield distributions; and (3) intact 2D spatial layout delivered "
-                f"a statistically significant net cAUC increment of +0.023 (95% CI "
+                f"In perturbation ablations (Table 3; Figure 3), mask_only achieved near-chance mean cAUC ({s5m['models']['fullmap_cnn_mask_only']['mean_central_per_zone_auc']:.3f}, "
+                f"within-eye {s5_rk['fullmap_cnn_mask_only']['mean_eye_concordance']*100:.2f}%), non-spatial 22-dim summary stats reached "
+                f"{s5m['models']['fullmap_global_stats_direct']['mean_central_per_zone_auc']:.3f}, within-hemifield pixel scrambling scored "
+                f"{s5m['models']['fullmap_cnn_hemifield_scrambled']['mean_central_per_zone_auc']:.3f}, and intact seed-0 CNN reached "
+                f"{s5m['models']['fullmap_cnn_direct']['mean_central_per_zone_auc']:.3f} (+0.023 over scrambling, 95% CI "
                 f"{_ci_dec(s5m['ablation_contrasts']['fullmap_cnn_direct_minus_fullmap_cnn_hemifield_scrambled']['mean_central_auc_ci95'])}). "
-                f"Concentric occlusion showed that an 80-pixel inner peripapillary rim (40 <= r < 55 px) caused comparable AUC drop "
-                f"({-occ['r_40_55']['delta_mean_central_auc']:.3f}) to the 276-pixel standard ring (55 <= r < 85 px, "
-                f"{-occ['r_55_85']['delta_mean_central_auc']:.3f}), whereas disc-margin (r < 40, {-occ['r_lt_40']['delta_mean_central_auc']:.3f}) "
-                f"and far-outer (r >= 85, {-occ['r_ge_85']['delta_mean_central_auc']:.3f}) regions contributed minimally; opposing-hemifield "
-                f"mapping was preserved cleanly (occluding lower-half RNFL dropped upper_nasal_central AUC by "
-                f"{-occ['lower_half']['delta_per_zone_auc']['upper_nasal_central']:.3f}). Within mild glaucoma (MD >= -6 dB, 466 eyes) "
-                "and moderate disease (-12 <= MD < -6 dB, 315 eyes), CNN improved cAUC over ring8_pointwise (+0.078 [0.616 vs 0.538, "
-                "95% CI +0.015 to +0.143] and +0.053 [0.576 vs 0.523, +0.013 to +0.094]), and leak-free dev OOF Platt calibration improved "
-                "mild-stratum 0.10/eye recall from 8.33% to 10.19% (12.04% at 3.5% FPR), though within-eye central 4-zone concordance "
-                f"across 356 comparable eyes plateaued at {_pct(s5m['within_eye_central_ranking']['models']['fullmap_cnn_direct']['mean_eye_concordance'])} "
-                f"vs {_pct(s5m['within_eye_central_ranking']['models']['ring8_pointwise']['mean_eye_concordance'])}. Representative cases "
-                f"(Figure 4) visually illustrate mild-glaucoma and non-upper-nasal detection gains (Case A {sel[0]['case_id']}: CNN "
-                f"{sel[0]['cnn_percentile']*100:.1f}% vs ring-8 {sel[0]['ring8_percentile']*100:.1f}%; Case B {sel[1]['case_id']}: CNN "
-                f"{sel[1]['cnn_percentile']*100:.1f}% vs ring-8 {sel[1]['ring8_percentile']*100:.1f}%) alongside shared focal misses "
-                f"without macular OCT (Case C {sel[2]['case_id']}: {sel[2]['cnn_percentile']*100:.1f}% vs {sel[2]['ring8_percentile']*100:.1f}%)."
+                f"Concentric occlusion of the 80-pixel inner rim (40 <= r < 55 px) reduced mean cAUC by "
+                f"{-occ['r_40_55']['delta_mean_central_auc']:.3f} vs {-occ['r_55_85']['delta_mean_central_auc']:.3f} for the 276-pixel standard ring "
+                f"(55 <= r < 85 px), vs {-occ['r_lt_40']['delta_mean_central_auc']:.3f} (r < 40) and {-occ['r_ge_85']['delta_mean_central_auc']:.3f} (r >= 85); "
+                f"lower-half occlusion reduced upper_nasal_central AUC by {-occ['lower_half']['delta_per_zone_auc']['upper_nasal_central']:.3f}. "
+                "Within mild (MD >= -6 dB, 466 eyes) and moderate (-12 <= MD < -6 dB, 315 eyes) strata, CNN improved cAUC over ring8_pointwise "
+                "(+0.078 [0.616 vs 0.538, 95% CI +0.015 to +0.143] and +0.053 [0.576 vs 0.523, +0.013 to +0.094]), and OOF Platt calibration "
+                "shifted mild-stratum 0.10/eye recall from 8.33% to 10.19%. However, across 356 comparable eyes (1,202 pairs) containing both "
+                f"positive and negative central quadrants, intact seed-0 CNN within-eye concordance ({_pct(s5_rk['fullmap_cnn_direct']['mean_eye_concordance'])}) "
+                f"did not surpass ring8_pointwise ({_pct(s5_rk['ring8_pointwise']['mean_eye_concordance'])}; +1.12 pp, 95% CI "
+                f"{_ci_pp(s5_rk_c['fullmap_cnn_direct_minus_ring8_pointwise']['mean_eye_concordance_diff_ci95'])}), ring8_direct "
+                f"({_pct(s5_rk['ring8_direct']['mean_eye_concordance'])}; -0.47 pp, 95% CI "
+                f"{_ci_pp(s5_rk_c['fullmap_cnn_direct_minus_ring8_direct']['mean_eye_concordance_diff_ci95'])}), global 22-dim stats "
+                f"({_pct(s5_rk['fullmap_global_stats_direct']['mean_eye_concordance'])}; -1.38 pp, 95% CI "
+                f"{_ci_pp(s5_rk_c['fullmap_cnn_direct_minus_fullmap_global_stats_direct']['mean_eye_concordance_diff_ci95'])}), or "
+                f"hemifield-scrambled CNN ({_pct(s5_rk['fullmap_cnn_hemifield_scrambled']['mean_eye_concordance'])}; -0.54 pp, 95% CI "
+                f"{_ci_pp(s5_rk_c['fullmap_cnn_direct_minus_fullmap_cnn_hemifield_scrambled']['mean_eye_concordance_diff_ci95'])}). "
+                f"Illustrative cases (Figure 4) show within-cohort score percentiles for Case A ({sel[0]['case_id']}, MD {sel[0]['md_dB']:.2f} dB: "
+                f"CNN {sel[0]['cnn_percentile']*100:.1f}% vs ring-8 {sel[0]['ring8_percentile']*100:.1f}%), Case B ({sel[1]['case_id']}: "
+                f"{sel[1]['cnn_percentile']*100:.1f}% vs {sel[1]['ring8_percentile']*100:.1f}%), and shared miss Case C ({sel[2]['case_id']}: "
+                f"{sel[2]['cnn_percentile']*100:.1f}% vs {sel[2]['ring8_percentile']*100:.1f}%)."
             ),
         ],
     }
 
     disc_paras = [
         [
-            ("By enforcing fixed central FP burden, within-eye discordant testing, and cross-release overlap exclusion across 1,888 QC-passed eyes, this investigation resolves a central paradox in glaucomatous structure-function modeling: why OCT-to-VF pipelines report persuasive cohort-wide correlations or low pointwise MAE while struggling to localize focal central 24-2 defects in individual eyes.", "plain"),
+            ("The primary validated contribution of this investigation is exposing how whole-field false-positive budgets distort perceived central 24-2 visual field localization from OCT RNFL thickness.", "plain"),
             ("10-14", "sup"),
-            (" Already in our Stage 1 pilot, a non-topographic MD template achieved lower pointwise MAE (4.78 vs 5.86 dB) yet collapsed to near-chance localization accuracy on severity-matched pairs (44.8% vs 79.3% for 8-sector ridge). More subtly, evaluating models under conventional whole-field FP budgets obscures localization deficits through probability migration: at 0.50 total FP/eye, regional percentile calibration produced +17.50 pp higher apparent central recall exclusively by more than tripling central false alarms (+0.220 FP/eye) at the cost of peripheral sensitivity (-21.28 pp). Analogous to free-response localization principles in radiology", "plain"),
+            (" Already in our Stage 1 pilot, a non-topographic empirical MD reference comparator yielded lower pointwise MAE (4.78 vs 5.86 dB) yet collapsed to 44.8% (26.0/58) on severity-matched pair localization compared with 79.3% for 8-sector ridge. In held-out Stage 3 evaluation, the pre-specified challenger (calibrated_direct) trailed both uncalibrated direct_region (-4.63 pp, 95% CI -6.52 to -1.66) and pointwise ridge (-3.34 pp) when central FP burden was fixed at 0.10/eye. Yet under a conventional 0.50 whole-field FP/eye budget, the exact same regional percentile calibration appeared to boost central recall by +28.56 pp relative to direct_region (+17.50 pp vs ridge) strictly by migrating central false alarms upward (+0.296/eye; +0.220/eye vs ridge) while sacrificing peripheral recall (-28.23 pp; -21.28 pp vs ridge). Parallel to free-response localization requirements in diagnostic imaging", "plain"),
             ("21", "sup"),
-            (" and calibration pitfalls recognized in clinical prediction modeling,", "plain"),
+            (" and calibration warnings in clinical prediction modeling,", "plain"),
             ("24", "sup"),
-            (" central and peripheral zone alert burdens must be stratified independently before clinical sensitivity claims are made.", "plain"),
+            (" reporting separate central FP burden alongside transferred fixed thresholds is essential to prevent score-redistribution artifacts.", "plain"),
         ],
         [
-            ("Our negative locked results across both circumpapillary projection schemas and ring angular densification pinpoint where conventional peripapillary OCT pipelines hit a biophysical ceiling. Replacing straight-line angular projection with population-averaged Jansonius nerve-fiber-bundle mapping yielded identical overall localization (34.69% vs 34.50%) and missed 48 of 49 central-only discordant quadrants, while quadrupling narrow-ring predictors from 8 to 40 features left 85.9% of central positives jointly uncaptured. Crucially, cross-device transfer to Heidelberg Spectralis 768-point circle scans confirmed exact 0.00 pp change when expanding from 8 to 16 angular sectors. This convergence accords with anatomical personalization studies showing that unaligned population RNFL-to-VF maps suffer from wide inter-individual variability in fovea-to-Bruch's-membrane-opening (FoBMO) axis orientation, optic disc torsion, vessel geometry, and RGC axonal entry angles into the nerve head.", "plain"),
+            ("Locked analyses also showed that replacing straight-line angular projection with population-averaged Jansonius bundle mapping (+0.18 pp overall; 1/49 central-only discordant hits) or subdividing narrow peripapillary rings from 8 to 40 features (+0.43 pp) failed to recover central sensitivity. Although external Indiana Spectralis transfer showed zero point change between 8 and 16 angular sectors (46.67% vs 46.67% pointwise; 26.67% vs 26.67% direct), the wide bootstrap CIs (-7.14 to +29.41 pp and -37.50 to +31.25 pp across 15 positive central regions in 9 eyes) render that 1D external comparison imprecise, and equal empirical direct recall coexisted with different transferred fixed-cutoff alert counts (3 TP / 4 FP vs 2 TP / 2 FP). Prior structure-function studies highlight wide inter-individual variability in fovea-to-Bruch's-membrane-opening (FoBMO) axis orientation, optic disc torsion, and axonal entry geometry,", "plain"),
             ("8,9,25,26", "sup"),
-            (" Without patient-specific anatomical alignment or wide-field sampling, subdividing a thin peripapillary ring merely fits correlated measurement noise along the same 1D trajectory.", "plain"),
+            (" which unaligned 1D peripapillary sectorizations cannot resolve.", "plain"),
         ],
         [
-            ("Expanding receptive field coverage across the entire disc-centered RNFL map via FullMapRNFLNet broke through this narrow-ring ceiling reproducibly across three independent random seeds (17.07% ensemble recall, +3.95 pp; cAUC 0.706 vs 0.627), aligning with prior optic-nerve-head en-face and wide-field OCT deep learning studies that preserve 2D spatial context.", "plain"),
+            ("In exploratory reanalyses reusing the 997 held-out eyes, expanding coverage from rings (28.8%) to full 2x32x32 disc-centered RNFL maps with FullMapRNFLNet raised 0.10 cFP/eye recall to 17.07% across a 3-seed ensemble (+3.95 pp vs ridge; cAUC 0.706 vs 0.627), lowered upper_nasal_central alert skew from 97.6% (ridge) and 70.0% (direct logistic) to 44.5% (seed 0) and 47.7% (ensemble), and improved cAUC inside mild (0.616 vs 0.538) and moderate (0.576 vs 0.523) disease, directionally consistent with wide-field OCT deep learning studies preserving 2D context.", "plain"),
             ("11,13-15", "sup"),
-            (" Unlike circumpapillary baselines -- where 97.6% of high-threshold alerts collapsed into a single zone (upper_nasal_central) -- 2D CNN models balanced detections across quadrants (44.5%-47.7% upper-nasal share) and maintained consistent cAUC advantages within mild (MD >= -6 dB: 0.616 vs 0.538) and moderate (-12 <= MD < -6 dB: 0.576 vs 0.523) glaucoma, demonstrating genuine regional topography rather than global severity grading. Rigorous mechanistic ablations excluded scanner-corner mask leakage (mask_only cAUC 0.512) and decomposed the gain into ~70% nonlinear diffuse hemifield distributions (hemifield_scrambled cAUC 0.682) plus a statistically significant +0.023 increment from intact 2D spatial structure. Concentric and hemifield occlusion further showed that the 80-pixel inner arcuate peripapillary rim (40 <= r < 55 px) carried equal predictive weight (-0.045 AUC drop) to the entire 276-pixel standard ring (-0.046), while inferior retinal occlusion selectively depressed opposing upper_nasal_central discrimination (-0.292), matching known inferotemporal macular bundle vulnerability.", "plain"),
+            (" Crucially, however, our evidence for genuine single-eye CNN spatial localization remains tempered: seed-0 recall differed modestly and non-significantly from uncalibrated 8-sector direct logistic (+1.97 pp, 95% CI -1.07 to +5.98), intact CNN within-eye central 4-quadrant concordance (62.17%) did not exceed 8-sector direct logistic (62.64%) or 22 non-spatial summary features (63.55%), and the +0.023 cAUC increment over within-hemifield pixel scrambling (0.705 vs 0.682) is a modest spatial gain rather than proof of a clinical mechanism -- even though occlusion sensitivity concentrated along inner arcuate boundaries (40 <= r < 55 px) and opposing hemifields.", "plain"),
             ("5,6", "sup"),
         ],
         [
-            ("From a dataset-governance standpoint, our protocol operationalizes lessons highlighted by recent audits documenting substantial image-level duplication across public ophthalmic AI benchmarks.", "plain"),
+            ("With respect to data governance, our protocol illustrates both the necessity and the boundaries of post-hoc duplication screening across public glaucoma datasets.", "plain"),
             ("16-18", "sup"),
-            (" By permanently excluding the compromised Harvard-GF validation release, screening every training and test record against the 1,000-eye Harvard-GDP reference pool for exact TD and demographic-plus-thickness collisions, transferring unrefitted development decision thresholds without validation leakage, and clustering all 4,000 bootstrap replicates strictly by eye,", "plain"),
+            (" The 22 published matches between Harvard-GDP and Harvard-GF validation were exact 52-point TD and MD duplicates,", "plain"),
+            ("18", "sup"),
+            (" justifying permanent exclusion of the GF validation partition. While GF adopts one-eye-per-subject sampling within release", "plain"),
+            ("17", "sup"),
+            (" and our automated match rules detected 0 exact TD or demographic-plus-summary-RNFL collisions between GF test/training and earlier splits, cross-release participant identifiers are absent. Therefore, same-patient or same-eye overlap at another clinical visit across Harvard-GDP and Harvard-GF cannot be ruled out definitively; combining release-stratified 5-fold development, unrefitted cutoff transfer (15.44% at 0.080 cFP/eye), eye-clustered inference,", "plain"),
             ("22", "sup"),
-            (" the reported effect sizes avoid optimistic inflation. Publishing executable verification audits and conforming to all 27 TRIPOD+AI items further provides a reproducible benchmark for evaluating future ophthalmic spatial architectures.", "plain"),
+            (" and complete 27-item TRIPOD+AI reporting", "plain"),
             ("23", "sup"),
+            (" remains essential.", "plain"),
         ],
         [
-            ("Clinically, however, the persistent ~62% within-eye central quadrant ranking concordance ceiling and modest absolute sensitivity (17.07% overall, ~10%-12% in mild glaucoma at 0.10 central FP/eye) carry clear translational implications. Extensive perimetric and histopathological literature establishes that central macular damage often arises as deep, localized ganglion-cell thinning within the macula that is poorly captured by peripapillary RNFL alone and undersampled by standard 24-2 grids.", "plain"),
+            ("Regarding clinical significance, absolute central recall under fixed 0.10 cFP/eye remained low across all tested RNFL models (17.07% overall, ~10%-12% in mild glaucoma), and within-eye ranking hovered near 62%. Prior functional studies established that 24-2 grids sparsely sample the central field and frequently miss early macular defects captured on 10-2 testing,", "plain"),
             ("1,3,4,27,28", "sup"),
-            (" Recent volumetric wide-field OCT studies combining macular ganglion cell-inner plexiform layer (GCIPL) thickness with wide-field RNFL achieve stronger prediction of central 10-degree and Pattern Deviation maps precisely because they image the soma and dendritic layers where macular vulnerability originates.", "plain"),
-            ("15,29", "sup"),
-            (" Accordingly, wide-field peripapillary RNFL CNNs should not be positioned to replace automated perimetry; rather, under fixed central FP control, they can serve as an upstream risk-stratified triage alert prompting targeted macular GCIPL imaging and confirmatory 10-2 visual field testing.", "plain"),
+            (" while wide-field volumetric OCT studies predicting 24-2 Pattern Deviation maps observed clearest advantages in peripheral zones and more advanced disease", "plain"),
+            ("15", "sup"),
+            (" and dedicated 10-2 threshold prediction studies relied on macular SD-OCT ganglion cell and inner retinal layers.", "plain"),
+            ("29", "sup"),
+            (" Without paired macular ganglion cell-inner plexiform layer (GCIPL) scans or 10-2 ground truth in the present cohorts, no clinical triage policy can be validated here; our data show only that peripapillary and wide-field disc-centered RNFL thickness alone provides limited single-eye central localization.", "plain"),
         ],
         [
-            ("Four principal limitations bound interpretation and guide next steps. First, public Harvard RNFL releases omit verified OD/OS laterality, FoBMO axis tilt, and linked longitudinal participant identifiers across releases; although within-hemifield controls and Spectralis 6-sector laterality calibration mitigated asymmetry errors,", "plain"),
+            ("Five limitations govern interpretation: (1) public Harvard RNFL releases lack cross-release participant linkage, verified OD/OS laterality, and FoBMO axis alignment;", "plain"),
             ("19,26", "sup"),
-            (" prospective cohorts should standardize FoBMO-aligned registration. Second, Indiana external scans are 1D Spectralis circle profiles rather than 2D wide-field thickness maps, limiting cross-device testing to 8-versus-16-sector hypotheses and leaving cross-vendor 2D CNN generalization unverified. Third, even ensemble 2D RNFL CNNs exhibit low single-test central sensitivity in early glaucoma, underscoring the ceiling of circumpapillary/peripapillary RNFL alone. Fourth, Indiana longitudinal repeat-VF confirmation involved small descriptive counts (3 to 6 central-positive eyes). Prospective multi-vendor cohorts uniting FoBMO-registered wide-field RNFL, volumetric macular GCIPL, and paired 24-2 plus 10-2 perimetry are warranted to establish whether multimodal spatial models can cross clinically actionable sensitivity thresholds.", "plain"),
+            (" (2) external Indiana Spectralis data contain 1D circle scans only, leaving 2D CNN transfer unvalidated externally and yielding wide CIs across 9 central-positive eyes; (3) exploratory Stages 4-6 reused the 997 held-out eyes without multiplicity adjustment; (4) the Stage 3 endpoint relied on single-test 24-2 TD clusters rather than 10-2 confirmation (with small descriptive Indiana repeat-VF counts of 3 to 6 eyes); and (5) lacking macular GCIPL precluded testing combined macular-peripapillary models.", "plain"),
             ("28,29", "sup"),
+            (" Prospective multi-center cohorts uniting FoBMO-aligned volumetric macular and peripapillary OCT with paired 10-2 perimetry are needed before clinical deployment.", "plain"),
         ],
     ]
 
@@ -696,12 +719,12 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
         "12. Mariottoni EB, Datta S, Dov D, et al. Artificial intelligence mapping of structure to function in glaucoma. Transl Vis Sci Technol. 2020;9(2):19. doi:10.1167/tvst.9.2.19",
         "13. Kihara Y, Montesano G, Chen A, et al. Policy-driven, multimodal deep learning for predicting visual fields from the optic disc and OCT imaging. Ophthalmology. 2022;129(7):781-791. doi:10.1016/j.ophtha.2022.02.017",
         "14. Lazaridis G, Montesano G, Afgeh SS, et al. Predicting visual fields from optical coherence tomography via an ensemble of deep representation learners. Am J Ophthalmol. 2022;238:52-65. doi:10.1016/j.ajo.2021.12.020",
-        "15. Wang D, Song D, Yang Z, et al. Pointwise prediction of pattern deviation probability maps from wide-field volumetric OCT scans. Ophthalmol Sci. 2026. doi:10.1016/j.xops.2026.101462",
+        "15. Wang D, Song D, Yang Z, et al. Pointwise prediction of pattern deviation probability maps from wide-field volumetric OCT scans. Ophthalmol Sci. Published online 2026;101462. doi:10.1016/j.xops.2026.101462",
         "16. Luo Y, Shi M, Tian Y, Elze T, Wang M. Harvard Glaucoma Detection and Progression: a multimodal multitask dataset and generalization-reinforced semi-supervised learning. In: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV). 2023:20471-20482.",
         "17. Luo Y, Tian Y, Shi M, et al. Harvard Glaucoma Fairness: a retinal nerve disease dataset for fairness learning and fair identity normalization. IEEE Trans Med Imaging. 2024;43(7):2623-2633. doi:10.1109/TMI.2024.3377552",
-        "18. Endo I, Fukuhara Y, Oka S. Implications of image-level duplication in public glaucoma datasets. JAMA Ophthalmol. 2026. doi:10.1001/jamaophthalmol.2026.5155",
-        "19. Indiana University School of Optometry (Swanson Lab). Retinal NFL and Perimetry Data Overview (Circumpapillary RNFL and Humphrey Visual Fields). Available at: https://nflperim.iu.edu/s/nflperimetrydata/page/dataoverview.",
-        "20. Platt JC. Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In: Advances in Large Margin Classifiers. MIT Press; 1999:61-74.",
+        "18. Endo I, Fukuhara Y, Oka S. Implications of image-level duplication in public glaucoma datasets. JAMA Ophthalmol. Published online 2026. doi:10.1001/jamaophthalmol.2026.5155",
+        "19. Indiana University School of Optometry (Swanson Lab). Retinal NFL and Perimetry Data Overview (Circumpapillary RNFL and Humphrey Visual Fields). https://nflperim.iu.edu/s/nflperimetrydata/page/dataoverview. Accessed November 29, 2026.",
+        "20. Platt JC. Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In: Smola AJ, Bartlett P, Scholkopf B, Schuurmans D, eds. Advances in Large Margin Classifiers. Cambridge, MA: MIT Press; 1999:61-74.",
         "21. Chakraborty DP. A brief history of free-response receiver operating characteristic paradigm data analysis. Acad Radiol. 2013;20(7):915-919. doi:10.1016/j.acra.2013.03.001",
         "22. Ying GS, Maguire MG, Glynn RJ, Rosner BA. Tutorial on biostatistics: statistical analysis for correlated binary eye data. Ophthalmic Epidemiol. 2018;25(1):1-12. doi:10.1080/09286586.2017.1320413",
         "23. Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378.",
@@ -719,36 +742,36 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
     # Figure Legends
     body.append(_para("Figure Legends", style="Heading1"))
     legends = [
-        ("Figure 1. Multi-center public cohort selection, cross-release overlap audit, and stage allocation (N = 1,888 quality-controlled [QC] eyes). ", "Source records from Harvard-GDP, Harvard-GF test, Harvard-GF training, and Indiana University Nerve Fiber Layer Perimetry underwent overlap verification (permanently withholding Harvard-GF validation due to published cross-release duplication), standardized disc-center and ring-coverage QC, source-stratified 5-fold development (n = 851 eyes), untouched held-out validation (n = 997 eyes), and cross-device Spectralis transfer (n = 40 eyes)."),
-        ("Figure 2. Evaluation traps, central localization progression, quadrant alert balance, and cross-device robustness. ", "(A) Under whole-field FP budgets (0.25, 0.50, 1.00 FP/eye), regional percentile calibration produced illusory central recall gains (+9.7, +17.5, +26.8 percentage points [pp]) solely by migrating central FP burden upward (+0.12, +0.22, +0.42 FP/eye) and reducing peripheral recall (-18.0, -21.3, -28.7 pp). (B) Matched at 0.10 central FP/eye on 997 held-out eyes, locked calibration trailed pointwise ridge (9.78% vs 13.12%), ring density expansion (40-feature ring, 13.55%) offered minimal benefit, and the 3-seed 2D CNN ensemble achieved 17.07% (+3.95 pp, 95% CI +1.31 to +7.70 pp). (C) Upper-nasal central alert concentration dropped from 97.6% (ring-8 pointwise) to 44.5% (2D CNN). (D) Consistent central recall across CNN random seeds (16.38%, 16.38%, 18.44%, ensemble 17.07%, Platt 16.12%) contrasted with identical 8- vs 16-sector transfer on Indiana Spectralis eyes (46.67% vs 46.67% pointwise; 26.67% vs 26.67% direct)."),
-        ("Figure 3. Mechanistic ablations, spatial occlusion attribution, and within-severity (MD) discrimination on held-out Harvard-GF training (n = 997 eyes). ", "(A) Mean central 4-zone ROC-AUC ruled out missing-pixel mask leakage (0.512), attributed ~70% of gain to nonlinear hemifield/diffuse thickness distributions (0.682), and demonstrated a net 2D spatial increment (+0.023, 95% CI +0.003 to +0.042; intact CNN 0.705; 3-seed ensemble 0.706). (B) Occluding the inner rim (40 <= r < 55 px, 80 pixels) degraded mean central AUC (-0.045) similarly to the entire standard circumpapillary ring (55 <= r < 85 px, 276 pixels, -0.046), while inferior retinal occlusion reduced opposing upper_nasal_central AUC by -0.292. (C) FullMapRNFLNet maintained AUC gains over ring-8 pointwise ridge within mild (MD >= -6 dB, 0.616 vs 0.538, +0.078) and moderate (-12 <= MD < -6 dB, 0.576 vs 0.523, +0.053) strata."),
-        ("Figure 4. Representative single-eye held-out cases showing disc-centered RNFL thickness maps (Column A), 5-fold sliding 5x5-patch CNN occlusion sensitivity (Column B, delta logit on target central zone), and measured 24-2 TD maps (Column C, dashed blue box <=12 deg, orange outline target zone). ", f"Row A ({sel[0]['case_id']}, mild MD {sel[0]['md_dB']:.2f} dB, {sel[0]['target_central_zone']}): detected by 2D CNN ({sel[0]['cnn_percentile']*100:.1f}% percentile) and missed by ring-8 ({sel[0]['ring8_percentile']*100:.1f}%). Row B ({sel[1]['case_id']}, {sel[1]['target_central_zone']}): detected by 2D CNN ({sel[1]['cnn_percentile']*100:.1f}%) versus ring-8 miss ({sel[1]['ring8_percentile']*100:.1f}%). Row C ({sel[2]['case_id']}, MD {sel[2]['md_dB']:.2f} dB, {sel[2]['target_central_zone']}): shared miss (CNN {sel[2]['cnn_percentile']*100:.1f}%, ring-8 {sel[2]['ring8_percentile']*100:.1f}%) without macular GCIPL."),
+        ("Figure 1. Multi-center public cohort selection, cross-release match audit, and stage allocation (N = 1,888 quality-controlled [QC] eyes). ", "Source records from Harvard-GDP (n = 411 QC; Stage 1 pilot used 410 = 245 dev + 165 holdout after 1 earlier technical-check exclusion; Stages 2-6 used all 411), Harvard-GF test (n = 440 QC), Harvard-GF training (n = 997 QC), and Indiana University Nerve Fiber Layer Perimetry (n = 40) underwent automated exact Total Deviation (TD) and summary retinal nerve fiber layer (RNFL) match screening (permanently withholding Harvard-GF validation due to 22 published exact 52-point TD and Mean Deviation [MD] matches with GDP), standardized optic disc-center and ring-coverage QC, release-stratified 5-fold development (n = 851 eyes; 973 positive central regions across 420 eyes), untouched held-out validation (n = 997 eyes; locked Stage 3 primary at 0.10 central false-positive [FP] regions per eye and descriptive 0.25-1.00 whole-field follow-up, followed by exploratory Stages 4-6 reanalyses), and cross-device Spectralis transfer (n = 40 eyes, 15 positive central regions across 9 eyes)."),
+        ("Figure 2. False-positive (FP) burden redistribution, matched 0.10 central FP/eye progression, quadrant alert balance, and multi-seed / cross-device robustness. ", "(A) Under descriptive whole-field FP budgets (0.25, 0.50, 1.00 FP/eye), regional percentile calibration produced apparent central recall gains (+9.7, +17.5, +26.8 percentage points [pp] vs pointwise ridge; +15.6, +28.6, +39.5 pp same-model vs direct logistic) strictly by shifting central FP burden upward (+0.12, +0.22, +0.42/eye vs ridge) while reducing peripheral recall (-18.0, -21.3, -28.7 pp). (B) Matched at the locked 0.10 central FP/eye operating point on 997 held-out eyes, calibrated direct logistic (9.78%) trailed direct logistic (14.41%) and pointwise ridge (13.12%), ring density expansion (40-feature ring, 13.55%) changed recall minimally, and the exploratory 3-seed two-dimensional (2D) convolutional neural network (CNN) ensemble achieved 17.07% (+3.95 pp vs ridge, 95% confidence interval [CI] +1.31 to +7.70 pp; seed 0 vs direct logistic +1.97 pp, 95% CI -1.07 to +5.98 pp). (C) Alert concentration in upper_nasal_central dropped from 97.6% (ring-8 pointwise) and 70.0% (ring-8 direct) to 44.5% (2D CNN seed 0). (D) Three-seed CNN training variability and out-of-fold (OOF) Platt calibration on Harvard (n = 997) alongside imprecise 1D 8- vs 16-sector Spectralis transfer on Indiana eyes (n = 40; 46.67% vs 46.67% pointwise, 95% CI -7.14 to +29.41 pp; 26.67% vs 26.67% direct, 95% CI -37.50 to +31.25 pp). TD, Total Deviation; MD, Mean Deviation."),
+        ("Figure 3. Exploratory CNN perturbation ablations, spatial occlusion, and within-severity Mean Deviation (MD) discrimination on held-out Harvard-GF training (n = 997 eyes). ", "(A) Mean central 4-zone area under the receiver operating characteristic curve (AUC, 95% CI): valid-pixel mask-only input achieved 0.512, 22 non-spatial summary stats reached 0.638, within-hemifield pixel scrambling scored 0.682, intact seed-0 CNN reached 0.705 (+0.023 vs scrambling, 95% CI +0.003 to +0.042), and the 3-seed ensemble reached 0.706. (B) Occluding the inner peripapillary rim (40 <= r < 55 px, 80 pixels) degraded mean central AUC (-0.045) comparably to the 276-pixel standard ring (55 <= r < 85 px, -0.046), while inferior retinal occlusion reduced opposing upper_nasal_central AUC by -0.292. (C) FullMapRNFLNet (seed 0) improved mean central AUC over ring-8 pointwise Total Deviation (TD) ridge inside mild (MD >= -6 dB: 0.616 vs 0.538, +0.078) and moderate (-12 <= MD < -6 dB: 0.576 vs 0.523, +0.053) strata."),
+        ("Figure 4. Representative single-eye held-out cases illustrating disc-centered retinal nerve fiber layer (RNFL) thickness maps (Column A), 5-fold sliding 5x5-patch convolutional neural network (CNN) occlusion sensitivity (Column B, delta logit on target central zone), and measured 24-2 Total Deviation (TD) maps (Column C, dashed blue circle r <= 12 deg excluding (+-9, +-9) deg, orange outline target zone) with within-cohort score percentiles. ", f"Row A ({sel[0]['case_id']}, mild Mean Deviation [MD] {sel[0]['md_dB']:.2f} dB, {sel[0]['target_central_zone']}): within-cohort CNN score percentile {sel[0]['cnn_percentile']*100:.1f}% (above 0.10 central false-positive/eye threshold) vs ring-8 {sel[0]['ring8_percentile']*100:.1f}%. Row B ({sel[1]['case_id']}, {sel[1]['target_central_zone']}): CNN score percentile {sel[1]['cnn_percentile']*100:.1f}% vs ring-8 {sel[1]['ring8_percentile']*100:.1f}%. Row C ({sel[2]['case_id']}, MD {sel[2]['md_dB']:.2f} dB, {sel[2]['target_central_zone']}): illustrative shared miss (CNN {sel[2]['cnn_percentile']*100:.1f}%, ring-8 {sel[2]['ring8_percentile']*100:.1f}%)."),
     ]
     for title_part, desc_part in legends:
         body.append(_rich_para([(title_part, "bold"), (desc_part, "plain")]))
     body.append(_page_break())
 
     # Editable Tables 1-4
-    body.append(_para("Table 1. Multi-Center Public Cohort Eligibility, Cross-Release Anti-Leakage Screening, and Analytical Roles", style="Caption"))
-    t1_h = ["Public Cohort", "Structural & VF Modalities", "Candidate", "Overlap Excl.", "QC Excl.", "Analyzed", "Analytical Role"]
+    body.append(_para("Table 1. Multi-Center Public Cohort Eligibility, Automated Exact-Match Screening, and Analytical Roles", style="Caption"))
+    t1_h = ["Public Cohort", "Structural & VF Modalities", "Candidate", "Match Screen", "QC Excl.", "Analyzed", "Analytical Role"]
     t1_r = [
-        ["Harvard-GDP", "225x225 RNFL; 24-2 52-pt TD, MD", "443 (1,000 pool)", "-", "32 (14 disc+18 ring)", "411", "Stage 1 pilot; Stage 2 & 3-5 dev"],
-        ["Harvard-GF (test)", "200x200 RNFL; 24-2 52-pt TD, MD", "489 glaucoma", "0 vs GDP", "49 (17 disc+32 ring)", "440", "Stage 2 eval -> Stage 3-5 dev (851)"],
-        ["Harvard-GF (training)", "200x200 RNFL; 24-2 52-pt TD, MD", "1,083 glaucoma", "0 vs 1,489", "86 (23 disc+63 ring)", "997", "Held-out eval; Stages 4-5 & Part 2A"],
-        ["Indiana NFL Perimetry", "Spectralis 768-pt ring; 24-2 TD/PD", "Adult PWG <=90d", "Ext. center", "Same-eye/gap QC", "40", "Cross-device (15 cTD+) & repeat VF"],
+        ["Harvard-GDP", "225x225 RNFL; 24-2 52-pt TD, MD", "443 (1,000 pool)", "Ref. pool", "32 (14 disc+18 ring)", "411 (410 S1)", "Stage 1 (410); Stages 2-6 dev (411)"],
+        ["Harvard-GF (test)", "200x200 RNFL; 24-2 52-pt TD, MD", "489 glaucoma", "0 vs GDP", "49 (17 disc+32 ring)", "440", "Stage 2 eval -> Stages 3-6 dev (851)"],
+        ["Harvard-GF (training)", "200x200 RNFL; 24-2 52-pt TD, MD", "1,083 glaucoma", "0 vs 1,489", "86 (23 disc+63 ring)", "997", "Locked Stage 3; Expl. Stages 4-6"],
+        ["Indiana NFL Perimetry", "Spectralis 768-pt ring; 24-2 TD/PD", "Adult PWG <=90d", "Ext. center", "Same-eye/gap/qual QC", "40", "External 1D transfer (15 cPos/9 eyes) & repeat VF"],
     ]
-    body.append(_three_line_table(t1_h, t1_r, [1500, 2150, 1150, 820, 1480, 720, 1540]))
-    body.append(_para("Abbreviations: MD, Mean Deviation; OCT, optical coherence tomography; PD, Pattern Deviation; PWG, primary glaucoma/glaucoma suspect; QC, quality control; RNFL, retinal nerve fiber layer; TD, Total Deviation; VF, visual field. Harvard-GF validation split was permanently excluded due to documented cross-release duplication with GDP.", font_size_half_pt=19, space_before=80))
+    body.append(_three_line_table(t1_h, t1_r, [1450, 2100, 1120, 880, 1450, 780, 1580]))
+    body.append(_para("Abbreviations: cPos, positive central regions; MD, Mean Deviation; OCT, optical coherence tomography; PD, Pattern Deviation; PWG, primary glaucoma/glaucoma suspect; QC, quality control; RNFL, retinal nerve fiber layer; S1, Stage 1 (excluding 1 technical-check eye, data_0762); TD, Total Deviation; VF, visual field. Harvard-GF validation split was permanently withheld due to 22 published exact 52-pt TD/MD matches with GDP; without cross-release participant IDs, cross-visit same-patient overlap cannot be definitively ruled out.", font_size_half_pt=19, space_before=80))
     body.append(_page_break())
 
-    body.append(_para("Table 2. Locked Stage 3 Central Localization and Whole-Field False-Positive Burden Redistribution (n = 997 Held-Out Eyes)", style="Caption"))
-    t2_h = ["8-Sector Model (997 Eyes)", "0.10 cFP/eye Recall", "Dev Thr (Recall / FP/eye)", "0.50 Whole: Central (Recall / FP/eye)", "0.50 Whole: Periph.", "Central-Only (76) / Bal. Acc."]
+    body.append(_para("Table 2. Locked Stage 3 Central Localization and Descriptive Whole-Field False-Positive Redistribution (n = 997 Held-Out Eyes; 1,166 Positive Central Regions Across 492 Eyes)", style="Caption"))
+    t2_h = ["8-Sector Model (997 Eyes)", "Emp. 0.10 cFP/eye Recall", "Transferred Dev Cutoff (Recall / cFP/eye)", "Descr. 0.50 Whole: Central (Recall / cFP/eye)", "Descr. 0.50 Whole: Periph.", "Central-Only (76) / Bal. Acc."]
     w_ord = s3["within_eye_central_vs_peripheral"]["models"]
     t2_r = []
     for k, lbl in [
         ("raw_td", "raw_td (Pointwise ridge)"),
         ("calibrated_td", "calibrated_td"),
-        ("direct_region", "direct_region (Direct logit)"),
+        ("direct_region", "direct_region (Uncal. logit)"),
         ("calibrated_direct", "calibrated_direct (Challenger)"),
         ("position_only", "position_only (No OCT)"),
     ]:
@@ -762,12 +785,12 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
             _pct(mm["peripheral_recall_at_0.50_false_areas_per_eye"]),
             f"{int(wo['central_only_correct'])}/76 / {_pct(wo['balanced_accuracy'])}",
         ])
-    body.append(_three_line_table(t2_h, t2_r, [2050, 1250, 1600, 1850, 1100, 1510]))
-    body.append(_para("Footnotes: cFP/eye denotes central false-positive regions per eye across the 4 central <=12 deg zones (out of 1,166 central positive regions). Dev Thr applies the fixed threshold calibrated on the 851-eye development set targeting 0.10 cFP/eye.", font_size_half_pt=19, space_before=80))
+    body.append(_three_line_table(t2_h, t2_r, [2020, 1240, 1620, 1850, 1100, 1530]))
+    body.append(_para("Abbreviations: Bal. Acc., balanced discordant accuracy; cFP/eye, central false-positive regions per eye across the 4 radial <=12 deg zones; Descr., descriptive follow-up; Emp., evaluation-derived interpolated FROC operating point; FP, false-positive; OCT, optical coherence tomography; Periph., peripheral; TD, Total Deviation; Uncal., uncalibrated. Locked primary contrast calibrated_direct minus raw_td = -3.34 pp (95% CI -6.08 to +0.34, 2,000 eye resamples); same-model calibration contrast calibrated_direct minus direct_region = -4.63 pp (95% CI -6.52 to -1.66) at 0.10 cFP/eye vs +28.56 pp (95% CI +24.38 to +32.84) at 0.50 whole-field FP/eye (4,000 resamples). Transferred Dev Cutoff applies fixed 851-eye development 0.10 cFP/eye cutoffs without validation tuning.", font_size_half_pt=19, space_before=80))
     body.append(_page_break())
 
-    body.append(_para("Table 3. Wide-Field 2D CNN and Mechanistic Ablations on Held-Out Harvard-GF (n = 997 Eyes)", style="Caption"))
-    t3_h = ["Model Arm (Exploratory Reanalysis)", "Mean Central AUC (95% CI)", "0.10 cFP/eye Recall (95% CI)", "UN_central Share", "0.50 Whole (All / Cent. / Periph.)", "Within-Eye Rank"]
+    body.append(_para("Table 3. Exploratory Wide-Field 2D CNN and Perturbation Ablations on Reused Held-Out Harvard-GF Eyes (n = 997)", style="Caption"))
+    t3_h = ["Model Arm (Exploratory Reanalysis)", "Mean cAUC (95% CI)", "Emp. 0.10 cFP/eye Recall (95% CI)", "UN_central Share", "0.50 Whole (All / Cent. / Periph.)", "Within-Eye Rank"]
     t3_r = []
     for key, lbl in [
         ("fullmap_cnn_mask_only", "2D CNN mask-only"),
@@ -788,11 +811,11 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
             _pct(rk["mean_eye_concordance"]),
         ])
     body.append(_three_line_table(t3_h, t3_r, [2000, 1600, 1850, 950, 1960, 1000]))
-    body.append(_para("Footnotes: UN_central Share denotes the proportion of all central alerts at empirical 0.10 cFP/eye concentrated in upper_nasal_central. Within-Eye Rank reports concordance across 356 comparable eyes containing mixed central positive/negative zones.", font_size_half_pt=19, space_before=80))
+    body.append(_para("Abbreviations: 2D, two-dimensional; cAUC, mean central 4-zone area under the receiver operating characteristic curve; cFP/eye, central false-positive regions per eye; CI, confidence interval (4,000 eye-clustered bootstraps); CNN, convolutional neural network; Emp., interpolated FROC operating point; FP, false-positive; Periph., peripheral; TD, Total Deviation; UN_central Share, proportion of central alerts at empirical 0.10 cFP/eye in upper_nasal_central. Seed-0 CNN vs ring-8 direct logit: +1.97 pp recall (95% CI -1.07 to +5.98), +0.059 cAUC (95% CI +0.036 to +0.082). Within-Eye Rank across 356 mixed eyes (1,202 pairs): intact seed-0 CNN vs ring-8 pointwise +1.12 pp (-3.02 to +5.40), vs ring-8 direct -0.47 pp (-4.27 to +3.50), vs global 22 stats -1.38 pp (-5.47 to +2.64).", font_size_half_pt=19, space_before=80))
     body.append(_page_break())
 
-    body.append(_para("Table 4. Multi-Seed 2D CNN Robustness, Platt Calibration (n = 997), and Indiana 16-Sector Transfer (n = 40)", style="Caption"))
-    t4_h = ["Cohort & Model Arm", "0.10 cFP/eye Recall (95% CI)", "Diff vs Baseline (95% CI)", "Mean cAUC", "UN Share", "Fixed Dev Thr (TP/FP, FP/eye)"]
+    body.append(_para("Table 4. Multi-Seed 2D CNN Variability, OOF Platt Scaling (Harvard n = 997), and External 16-Sector Transfer (Indiana n = 40)", style="Caption"))
+    t4_h = ["Cohort & Model Arm", "Emp. 0.10 cFP/eye Recall (95% CI)", "Paired Diff vs Explicit Comparator (95% CI)", "Mean cAUC", "UN Share", "Transferred Dev Cutoff (TP/FP, cFP/eye)"]
     t4_r = []
     for key, lbl in [
         ("ring8_pointwise", "HV 997: ring8_pointwise"),
@@ -804,9 +827,9 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
     ]:
         rm = r2a["models"][key]
         diff_s = (
-            "Reference"
+            "Reference (HV)"
             if key == "ring8_pointwise"
-            else f"{_pp(r2a['contrasts'][f'{key}_minus_ring8_pointwise']['central_recall_0.10_diff'])} ({_ci_pp(r2a['contrasts'][f'{key}_minus_ring8_pointwise']['central_recall_0.10_ci95'])})"
+            else f"{_pp(r2a['contrasts'][f'{key}_minus_ring8_pointwise']['central_recall_0.10_diff'])} pp vs ring8_pt ({_ci_pp(r2a['contrasts'][f'{key}_minus_ring8_pointwise']['central_recall_0.10_ci95'])})"
         )
         t4_r.append([
             lbl,
@@ -817,10 +840,10 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
             f"{rm['fixed_threshold_central_tp_regions']}/{rm['fixed_threshold_central_fp_regions']} ({rm['fixed_threshold_central_fp_per_eye']:.3f})",
         ])
     for key, lbl, diff_s in [
-        ("sector8_pointwise", "IU 40: sector8_pointwise", "Reference"),
-        ("sector24_pointwise", "IU 40: sector24_pointwise (8+16)", f"{_pp(r2b_iu['contrasts']['sector24_pointwise_minus_sector8_pointwise']['central_recall_0.10_diff'])} ({_ci_pp(r2b_iu['contrasts']['sector24_pointwise_minus_sector8_pointwise']['central_recall_0.10_ci95'])})"),
-        ("sector8_direct", "IU 40: sector8_direct", f"{_pp(r2b_iu['contrasts']['sector8_direct_minus_sector8_pointwise']['central_recall_0.10_diff'])}"),
-        ("sector24_direct", "IU 40: sector24_direct (8+16)", f"{_pp(r2b_iu['contrasts']['sector24_direct_minus_sector8_direct']['central_recall_0.10_diff'])} vs 8-sec"),
+        ("sector8_pointwise", "IU 40: sector8_pointwise", "Reference (IU pw)"),
+        ("sector24_pointwise", "IU 40: sector24_pointwise (8+16)", f"{_pp(r2b_iu['contrasts']['sector24_pointwise_minus_sector8_pointwise']['central_recall_0.10_diff'])} pp vs sec8_pw ({_ci_pp(r2b_iu['contrasts']['sector24_pointwise_minus_sector8_pointwise']['central_recall_0.10_ci95'])})"),
+        ("sector8_direct", "IU 40: sector8_direct", f"{_pp(r2b_iu['contrasts']['sector8_direct_minus_sector8_pointwise']['central_recall_0.10_diff'])} pp vs sec8_pw ({_ci_pp(r2b_iu['contrasts']['sector8_direct_minus_sector8_pointwise']['central_recall_0.10_ci95'])})"),
+        ("sector24_direct", "IU 40: sector24_direct (8+16)", f"{_pp(r2b_iu['contrasts']['sector24_direct_minus_sector8_direct']['central_recall_0.10_diff'])} pp vs sec8_dir ({_ci_pp(r2b_iu['contrasts']['sector24_direct_minus_sector8_direct']['central_recall_0.10_ci95'])})"),
     ]:
         im = r2b_iu["models"][key]
         t4_r.append([
@@ -831,7 +854,8 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
             _pct(im["upper_nasal_share_of_central_alerts"], 1),
             f"{im['fixed_threshold_central_tp_regions']}/{im['fixed_threshold_central_fp_regions']} ({im['fixed_threshold_central_fp_per_eye']:.3f})",
         ])
-    body.append(_three_line_table(t4_h, t4_r, [2100, 1850, 1900, 800, 950, 1760]))
+    body.append(_three_line_table(t4_h, t4_r, [1950, 1780, 2220, 760, 880, 1770]))
+    body.append(_para("Abbreviations: 2D, two-dimensional; cAUC, mean central 4-zone area under the receiver operating characteristic curve; cFP/eye, central false-positive regions per eye; CI, confidence interval (4,000 eye-clustered bootstraps); CNN, convolutional neural network; Dev, 851-eye development cohort; Emp., evaluation-label interpolated FROC operating point; FP, false-positive regions; HV, Harvard-GF training (997 eyes, 1,166 positive central regions); IU, Indiana University (40 eyes, 15 positive central regions across 9 eyes); OOF, out-of-fold; pp, percentage points; ring8_pt / sec8_pw / sec8_dir, respective 8-sector comparators; TP, true-positive regions; UN, upper_nasal_central.", font_size_half_pt=19, space_before=80))
 
     _write_docx(
         TVST_DIR / "TVST_Manuscript_Main.docx",
@@ -846,35 +870,36 @@ def _build_supplementary_material() -> None:
     body: list[str] = [
         _para("ONLINE SUPPLEMENTARY MATERIAL", bold=True, align="center", font_size_half_pt=22),
         _para(MANUSCRIPT_TITLE, bold=True, align="center", space_after=200),
-        _para("Supplementary Table S1. External Public Glaucoma OCT-Visual Field Database Eligibility and Anti-Leakage Audit", style="Caption"),
+        _para("Supplementary Table S1. External Public Glaucoma OCT-Visual Field Database Eligibility and Cross-Release Match Audit", style="Caption"),
     ]
-    ts1_h = ["Dataset", "Released Modalities", "Coverage & Independence", "Decision"]
+    ts1_h = ["Dataset", "Released Modalities", "Coverage & Match Screen", "Decision"]
     ts1_r = [
-        ["Harvard-GDP", "225x225 RNFL; HFA 24-2 TD/MD", "1,000 total (443 glaucoma; 411 QC)", "Included: Dev + overlap pool"],
-        ["Harvard-GF (test)", "200x200 RNFL; HFA 24-2 TD/MD", "489 glaucoma; 0 dup vs GDP (440 QC)", "Included: Stage 2 & Dev"],
-        ["Harvard-GF (training)", "200x200 RNFL; HFA 24-2 TD/MD", "1,083 glaucoma; 0 dup vs 1,489 (997 QC)", "Included: Held-out validation"],
-        ["Harvard-GF (validation)", "200x200 RNFL; HFA 24-2 TD/MD", "22 confirmed duplicates with GDP", "Excluded permanently"],
-        ["Indiana NFL Perimetry", "Spectralis 768-pt + 24-2 TD/PD", "40 eyes (<=90d, 15 cTD+, 14/15 PD)", "Included: Cross-device + repeat"],
+        ["Harvard-GDP", "225x225 RNFL; HFA 24-2 TD/MD", "1,000 pool (443 glaucoma; 411 QC; 410 Stage 1)", "Included: Stage 1 + Dev + Match Ref."],
+        ["Harvard-GF (test)", "200x200 RNFL; HFA 24-2 TD/MD", "489 glaucoma; 0 exact TD/summary vs GDP (440 QC)", "Included: Stage 2 & Dev"],
+        ["Harvard-GF (training)", "200x200 RNFL; 24-2 TD/MD", "1,083 glaucoma; 0 exact TD/summary vs 1,489 (997 QC)", "Included: Held-out validation"],
+        ["Harvard-GF (validation)", "200x200 RNFL; 24-2 TD/MD", "22 published exact 52-pt TD/MD matches with GDP", "Excluded permanently"],
+        ["Indiana NFL Perimetry", "Spectralis 768-pt + 24-2 TD/PD", "40 eyes (<=90d, 15 cPos/9 eyes, 14/15 PD)", "Included: External 1D + repeat VF"],
         ["GRAPE (ZJU-2)", "Cirrus 5 global means + Octopus G1", "Lacks 8/16/2D OCT & HFA 24-2 grid", "Excluded"],
         ["UWHVF", "28,943 HFA 24-2 VFs", "No paired OCT scans", "Excluded"],
         ["HYGD / REFUGE / OCTID", "Fundus photo or categorical OCT", "No paired pointwise 24-2 TD matrices", "Excluded"],
     ]
     body.append(_three_line_table(ts1_h, ts1_r, [1900, 2600, 2700, 2160]))
+    body.append(_para("Note: Automated match screening checks exact 52-point TD equality and joint age/sex/MD/summary-RNFL equality; cross-release participant IDs are absent across Harvard releases, so cross-visit same-patient overlap cannot be ruled out.", font_size_half_pt=18, space_before=60))
 
-    body.append(_para("Supplementary Table S2. Detailed Metrics for Stage 1 Severity-Matched Pilot (n = 58 Pairs) and Stage 2 Anatomical Bundle Contrast (n = 440 Eyes)", style="Caption", space_before=240))
+    body.append(_para("Supplementary Table S2. Detailed Metrics for Stage 1 Severity-Matched Pilot (n = 58 Pairs, 410 Eyes) and Stage 2 Anatomical Bundle Contrast (n = 440 Eyes)", style="Caption", space_before=240))
     ts2_h = ["Stage / Model", "Primary Metric", "Pointwise MAE (dB) / Aux", "Contrast (95% CI)"]
     ts2_r = [
-        ["Stage 1: sector (8 coarse)", "46/58 pairs (79.3%)", "MAE 5.86 dB", "Reference"],
+        ["Stage 1: sector (8 coarse)", "46/58 pairs (79.3%)", "MAE 5.86 dB", "Reference (20,000 pair resamples)"],
         ["Stage 1: local (8 + 32 res)", "42/58 pairs (72.4%)", "MAE 6.10 dB", "-6.9 pp (-19.0 to +5.2)"],
-        ["Stage 1: shuffled_local / MD", "74.1% / 44.8% (26/58)", "MD template MAE 4.78 dB", "Random pair order on MD"],
-        ["Stage 2: Jansonius anatomy", "34.69% @ 0.50 FP/eye", "Central 11.11%; MAE 6.11 dB", "vs geometry: +0.18 pp (-1.19 to +1.48)"],
+        ["Stage 1: shuffled_local / md_ref", "74.1% / 44.8% (24 wins, 4 ties = 26.0/58)", "md_ref uses measured MD (MAE 4.78 dB)", "Random order vs severity template"],
+        ["Stage 2: Jansonius anatomy", "34.69% @ 0.50 FP/eye", "Central 11.11%; MAE 6.11 dB", "vs geometry: +0.18 pp (-1.19 to +1.48, 2k boot)"],
         ["Stage 2: straight geometry", "34.50% @ 0.50 FP/eye", "Central 10.92%", "49 central-only discordant: 1/49 hit"],
-        ["Stage 2: wrong_map / sector / all_fine", "34.87% / 33.58% / 35.18%", "global_OCT 31.18%; pos 30.10%", "Balanced disc. acc: 50.3% vs 91.6%"],
+        ["Stage 2: wrong_map / sector / all_fine", "34.87% / 33.58% / 35.18%", "global_oct 31.18%; pos 30.10%", "Balanced disc. acc: 50.3% vs 91.6%"],
     ]
-    body.append(_three_line_table(ts2_h, ts2_r, [2600, 2100, 2300, 2360]))
+    body.append(_three_line_table(ts2_h, ts2_r, [2550, 2150, 2250, 2410]))
 
     body.append(_para("Supplementary Table S3. Indiana External Repeat Visual Field Numerical Reproducibility (Descriptive)", style="Caption", space_before=240))
-    ts3_h = ["Repeat Window", "Eyes Completing Repeat", "Index Central TD+ Eyes", "Central TD+ Exact Pair Repro", "Concurrent PD Agreement"]
+    ts3_h = ["Repeat Window", "Eyes Completing Repeat", "Index Positive Central Eyes", "Central TD+ Exact Pair Repro", "Concurrent PD Agreement"]
     ts3_r = [
         ["7-90 Days", "7 eyes", "3 eyes (6 regions)", "6 / 6 (100%)", "4 / 6"],
         ["7-180 Days", "17 eyes", "6 eyes (10 regions)", "10 / 10 (100%)", "8 / 10"],
@@ -882,29 +907,43 @@ def _build_supplementary_material() -> None:
     body.append(_three_line_table(ts3_h, ts3_r, [1600, 1900, 1900, 2100, 1860]))
     body.append(_page_break())
 
-    body.append(_para("Supplementary Table S4. Complete English 27-Item TRIPOD+AI Reporting Compliance Checklist & Reproducible Code Map", style="Caption"))
-    ts4_h = ["TRIPOD+AI Item", "Topic", "Manuscript Location & Implementation Summary"]
+    body.append(_para("Supplementary Table S4. Complete Official 27-Item TRIPOD+AI (BMJ 2024) Reporting Checklist", style="Caption"))
+    ts4_h = ["Item", "Section / Topic", "Manuscript Location & Exact Reporting Summary"]
     ts4_r = [
-        ["1", "Title", "Title Page: Identifies prediction model development/validation using public OCT-VF cohorts (136 chars <= 150)."],
-        ["2", "Abstract", "Page 2: 5-part structured TVST abstract (<250 words) including mandatory Translational Relevance."],
-        ["3a-3b", "Background & Objectives", "Introduction: Separates locked central localization validation from exploratory ring/CNN/ablation stages."],
-        ["4a-4b", "Data Sources & Timing", "Methods 2.1: Harvard-GDP, Harvard-GF test/training, Indiana Spectralis (18 same-day, median gap 5d; experiments/01_prepare_indiana.py)."],
-        ["5a-5b", "Eligibility & Overlap Audit", "Table 1, Fig 1, Table S1: Standardized disc/ring QC (src/octvf/datasets.py); 0 overlap detected; GF validation permanently withheld."],
-        ["6", "Treatments", "Discussion: Public cross-sectional cohorts lack IOP-lowering therapy details; predicts concurrent VF."],
-        ["7", "Outcome Definition", "Methods 2.2: 8 zones (4 <=12 deg, 4 >12 deg); >=2 adj pts from >=3-pt hemifield TD <= -6 dB cluster (src/octvf/vf_geometry.py)."],
-        ["8", "Predictors & Alignment", "Methods 2.1-2.2: Blind to VF; Indiana laterality verified via vendor 6-sector OCT (0.25/0.23 um error)."],
-        ["9", "Missingness & Masks", "Methods 2.2: Missing pixels masked cleanly in channel 1; mask_only ablation confirmed cAUC 0.512."],
-        ["10", "Sample Size / Events", "Dev 851 eyes (973 cPos); Held-out 997 eyes (1,166 cPos); Indiana 40 eyes (15 cPos, descriptive power)."],
-        ["11", "Missing Data Handling", "Excluded eyes failing disc/ring QC objectively with exact counts (Table 1); no synthetic imputation."],
-        ["12a", "Architecture & Training", "Methods 2.2: Ridge/logistic (alpha=100) & FullMapRNFLNet (src/octvf/models.py, SEED=20261129)."],
-        ["12b", "Subgroups & Bias", "Results 3.4: MD strata, UN_central alert share (97.6%->44.5%), missing OD/OS/FoBMO limits."],
-        ["12c-12d", "Calibration & CIs", "Methods 2.3: OOF Platt scaling, fixed dev threshold transfer, 4,000 eye-clustered bootstrap 95% CIs (src/octvf/evaluation.py)."],
-        ["13-15", "Governance & Sharing", f"Public de-identified secondary data; MIT code & audit (experiments/09_audit_all_stages.py) at {REPO_URL}."],
-        ["16-24", "Flow & Performance", "Results 3.1-3.5, Tables 1-4, Tables S2-S3: Full flow, Stage 1-6 estimates with CIs (experiments/02..08)."],
-        ["25", "Model Interpretability", "Fig 3B & Fig 4: Concentric/hemifield occlusion (-0.292 opposing UN drop) & 5x5 sliding heatmaps (experiments/07_stage5_mechanistic_ablations.py)."],
-        ["26-27", "Limitations & Implications", "Discussion: Missing GCIPL/10-2/FoBMO angle, ~62% ceiling; establishes FP-controlled benchmark."],
+        ["1", "Title", "Title Page: Identifies development and validation using OCT RNFL predicting central 24-2 VF defects (136 chars <= 150)."],
+        ["2", "Abstract", "Page 2: 5-part structured TVST abstract (<250 words) including AUC definition and Translational Relevance."],
+        ["3", "Background", "Introduction: Reviews 24-2 undersampling, RGC trajectory asymmetry, global severity confounding, and FP migration pitfalls."],
+        ["4", "Objectives", "Introduction: Separates locked confirmatory endpoints (Stages 1-3) from exploratory reanalyses (Stages 4-6)."],
+        ["5", "Data sources", "Methods 2.1, Table 1, Table S1: Harvard-GDP, Harvard-GF test/training, Indiana Spectralis (18 same-day, median gap 5d)."],
+        ["6", "Participants", "Methods 2.1, Fig 1: Adult glaucoma cohorts; 1 eye/subject within GF & Indiana; 1,888 QC-passed eyes analyzed."],
+        ["7", "Data preparation", "Methods 2.1: Objective disc-center & ring QC; ZIP CRC verification; Indiana 6-sector laterality calibration (0.25/0.23 um)."],
+        ["8", "Outcome", "Methods 2.2: 8 zones (4 radial r <= 12 deg, 4 r > 12 deg); >=2 adjacent points from >=3-pt hemifield TD <= -6 dB cluster."],
+        ["9", "Predictors", "Methods 2.2: OCT features extracted blind to VF; measured MD/TD/PD excluded from all OCT models (used only in md_reference)."],
+        ["10", "Sample size", "Dev 851 eyes (973 cPos/420 eyes); Held-out 997 (1,166 cPos/492 eyes); Indiana 40 (15 cPos/9 eyes, descriptive/imprecise 1D transfer)."],
+        ["11", "Missing data", "Methods 2.1, Table 1: Excluded failed disc/ring QC deterministically; channel-1 valid mask tracked corner geometry without imputation."],
+        ["12", "Analytical methods", "Methods 2.2-2.3: Ridge/logistic baselines, Platt calibration, FullMapRNFLNet (2x32x32, SEED=20261129), FROC & 2k/4k/20k bootstrap."],
+        ["13", "Class imbalance", "Methods 2.2-2.3: Locked fixed central FP/eye budget (0.10/eye) + discordant central-only/balanced accuracy metrics."],
+        ["14", "Fairness", "Results 3.4 & Discussion: Evaluated upper_nasal_central alert skew (97.6%->44.5%), MD strata, & missing OD/OS/FoBMO limits."],
+        ["15", "Model output", "Methods 2.3 & Tables 2-4: Separated interpolated FROC 0.10/eye thresholds from unrefitted transferred dev cutoffs & OOF Platt scaling."],
+        ["16", "Training vs evaluation data", "Methods 2.1, Table 1: All preprocessing/tuning fitted OOF in 851 dev eyes; GF validation withheld; 0 exact TD/summary matches vs 997."],
+        ["17", "Ethical approval", "Methods 2.1: Secondary analysis of fully de-identified public cohorts approved under original IRB protocols (Declaration of Helsinki)."],
+        ["18a", "Open science: Funding", "Title Page & Acknowledgments: Dedicated Funding / Grant Support disclosure placeholder completed prior to submission."],
+        ["18b", "Open science: Conflicts", "Title Page & Acknowledgments: Individual author ARVO Commercial Relationships Disclosures completed prior to submission."],
+        ["18c", "Open science: Protocol", f"Methods 2.3 & GitHub: Frozen Nov 29, 2026 protocol documented in configs/study_config.yaml and docs/STUDY_PROTOCOL.md."],
+        ["18d", "Open science: Registration", "Methods 2.3: Retrospective secondary analysis not pre-registered on a clinical trial registry; lock chronology fully reported."],
+        ["18e", "Open science: Data sharing", "Title Page & data/README.md: Public dataset retrieval scripts/links; cross-release match audit archived in docs/PUBLIC_DATASET_AUDIT.md."],
+        ["18f", "Open science: Code sharing", f"Title Page & Methods 2.3: Complete MIT-licensed codebase and verification audit (experiments/09_audit_all_stages.py) at {REPO_URL}."],
+        ["19", "Patient & public involvement", "Methods 2.1: None; this study performed retrospective secondary analysis of existing de-identified public cohorts without PPI."],
+        ["20", "Participants (Results)", "Results 3.1-3.3, Fig 1, Table 1: Exact cohort flow, QC attrition (410/411 GDP, 440 GF test, 997 GF training, 40 Indiana), event counts."],
+        ["21", "Model development", "Results 3.4, Tables 2-4: Same-model calibration comparisons, seed 0-2 training variability, perturbation & ablation arms."],
+        ["22", "Model specification", "Methods 2.2: Exact FullMapRNFLNet architecture (2->16->32->32, AdaptiveAvgPool(4,4), Dropout 0.35, Linear(512,8)) & code in src/octvf/models.py."],
+        ["23", "Model performance", "Results 3.1-3.5, Tables 2-4, Tables S2-S3: Full locked, descriptive redistribution, exploratory & Indiana CIs + within-eye concordance."],
+        ["24", "Model updating", "Results 3.2 & 3.4, Tables 2 & 4: Regional percentile calibration (-4.63 pp same-model) & OOF Platt calibration effects reported."],
+        ["25", "Interpretation", "Discussion (P1-P5): Separates validated FP redistribution pitfall from modest 2D CNN spatial gains & ~62% within-eye plateau."],
+        ["26", "Limitations", "Discussion (P4 & P6): Missing cross-release participant IDs, missing OD/OS/FoBMO alignment, 1D Indiana limit, exploratory reuse, no GCIPL/10-2."],
+        ["27", "Usability of model in context", "Abstract, Conclusions & Discussion: RNFL alone yields modest central recall; cannot replace perimetry or validate triage without 10-2/GCIPL data."],
     ]
-    body.append(_three_line_table(ts4_h, ts4_r, [1200, 1900, 6260]))
+    body.append(_three_line_table(ts4_h, ts4_r, [950, 2150, 6260]))
 
     _write_docx(
         TVST_DIR / "TVST_Supplementary_Material.docx",
@@ -926,15 +965,15 @@ def _build_cover_letter() -> None:
         "",
         "Dear Editors,",
         "",
-        "We are pleased to submit our original investigation for publication in *Translational Vision Science & Technology (TVST)*. Our manuscript aligns directly with *TVST*'s translational mission at the interface of quantitative ocular imaging, artificial intelligence, and glaucoma clinical testing.",
+        "We are pleased to submit our original investigation for publication in *Translational Vision Science & Technology (TVST)*. Our manuscript examines a central evaluation challenge at the interface of quantitative optical coherence tomography (OCT), artificial intelligence, and glaucoma visual field (VF) testing.",
         "",
-        "Deep learning and regression models predicting visual fields from circumpapillary optical coherence tomography (OCT) retinal nerve fiber layer (RNFL) thickness frequently report encouraging whole-field metrics, leading clinicians to ask whether routine peripapillary OCT can detect focal central macular damage without dense 10-2 perimetry. Across **1,888 quality-controlled eyes** from three public multi-center cohorts (Harvard-GDP, Harvard-GF, and Indiana University Nerve Fiber Layer Perimetry), audited for cross-release duplication (permanently excluding the duplicated Harvard-GF validation split), our study provides three concrete translational advances:",
+        "Across **1,888 quality-controlled eyes** from three public multi-center cohorts (Harvard-GDP, Harvard-GF, and Indiana University Nerve Fiber Layer Perimetry), screened for exact cross-release matches (permanently withholding Harvard-GF validation due to 22 published exact 52-point TD and MD matches with GDP, while transparently disclosing that absent cross-release participant IDs prevent ruling out cross-visit overlap), our study delivers three concrete methodological and empirical findings:",
         "",
-        "1. **Exposing the Whole-Field False-Positive Redistribution Trap**: In our locked held-out validation cohort (`n = 997` eyes, `1,166` central positives), regional percentile calibration appeared to boost central detection (`29.16%` vs `11.66%`) under a `0.50` whole-field false-positive (FP)/eye budget strictly by shifting central FP burden upward (`0.303` vs `0.083`/eye) and eroding peripheral recall (`27.54%` vs `48.82%`). When central FP burden was locked at `0.10` central FP regions/eye, calibration trailed pointwise ridge (`9.78%` vs `13.12%`).",
-        "2. **Disproving Circumpapillary Angular Resolution Limits Across Devices**: Neither Jansonius population fiber-bundle mapping (`34.69%` vs `34.50%` on `n = 440` eyes) nor increasing narrow-ring angular sectors (`8` to `40` on Harvard; `8` to `16` extracted blinded to VF outcomes from 768-point Spectralis circle scans in `n = 40` Indiana eyes, `0.00 pp` transfer difference) resolved central localization failure.",
-        "3. **Mechanistic Validation and Honest Ceiling of Wide-Field 2D CNNs**: Expanding spatial coverage to full `2x32x32` RNFL maps (`FullMapRNFLNet`, 3 random seeds) increased `0.10` central detection to **`17.07%`** (`+3.95 pp`, 95% CI `+1.31` to `+7.70`; central AUC `0.706` vs `0.627`), eliminated single-quadrant alert monopoly (`97.6%` -> `44.5%`-`47.7%`), and preserved within-mild-glaucoma AUC gains (`0.616` vs `0.538`). Mechanistic controls ruled out mask leakage (`cAUC 0.512`) and demonstrated inner arcuate rim (`40 <= r < 55` px) and opposing-hemifield sensitivity (`-0.292`), while transparently reporting a ~`62%` within-eye ranking ceiling without macular GCIPL.",
+        "1. **Exposing the Whole-Field False-Positive Redistribution Trap**: In locked held-out evaluation (`n = 997` eyes, `1,166` positive central regions across `492` eyes), regional percentile calibration appeared to surge central detection (`29.16%` vs `0.60%` for uncalibrated direct logistic; `11.66%` for ridge) under a descriptive `0.50` whole-field false-positive (FP)/eye budget strictly by shifting central FP burden upward (`+0.296`/eye same-model; `+0.220`/eye vs ridge) and reducing peripheral recall (`-28.23` and `-21.28` pp). When central FP burden was locked at `0.10` central FP/eye, calibrated direct logistic (`9.78%`) trailed both uncalibrated direct logistic (`14.41%`, `-4.63 pp`) and pointwise ridge (`13.12%`).",
+        "2. **Circumpapillary Bundle & Angular Density Limits Across Devices**: Population Jansonius mapping (`34.69%` vs `34.50%` on `n = 440` eyes) and ring densification (`8` to `40` features on Harvard; `8` vs `16` sectors extracted blind to VF outcomes in `n = 40` Indiana Spectralis eyes, `0.00 pp` point difference with wide `95% CI -7.14 to +29.41`) did not improve central sensitivity.",
+        "3. **Exploratory Wide-Field 2D CNNs and Honest Within-Eye Boundaries**: Expanding coverage to `2x32x32` RNFL maps (`FullMapRNFLNet`, 3 training seeds) raised empirical `0.10` cFP/eye detection to **`17.07%`** (`+3.95 pp` vs ridge; mean central AUC `0.706` vs `0.627`; transferred dev cutoff `15.44%` at `0.080` cFP/eye), balanced quadrant alerts (`97.6%` -> `44.5%` seed 0 / `47.7%` ensemble), and improved mild-glaucoma AUC (`0.616` vs `0.538`). Equally importantly, we report negative within-eye comparisons honestly: seed-0 CNN differed non-significantly from uncalibrated 8-sector direct logistic (`+1.97 pp`, `95% CI -1.07 to +5.98`) and did not improve within-eye central 4-quadrant ranking concordance (`62.17%` vs `62.64%` direct and `63.55%` global summaries), underscoring the limits of peripapillary/wide-field RNFL alone.",
         "",
-        f"This submission adheres strictly to *TVST* formatting requirements (136-character title, <250-word structured abstract with Translational Relevance, double-spaced continuously line-numbered manuscript, RGB 300-DPI TIFF figures, AMA references, and **27/27 TRIPOD+AI** compliance). Complete open-source analysis code and audit manifests are publicly available at {REPO_URL}. All authors have approved this submission, report no competing commercial relationships under ARVO policy, and confirm this work is not under consideration elsewhere.",
+        f"This revised manuscript conforms strictly to *TVST* formatting specifications (136-character title, <250-word structured abstract with Translational Relevance, double-spaced line-numbered manuscript, RGB 300-DPI TIFF figures, verified AMA citations `1-29`, and official 27-item BMJ 2024 TRIPOD+AI reporting). Reproducible code and audit manifests are publicly archived at {REPO_URL}. All authors report no competing commercial relationships under ARVO policy and confirm this work is not under consideration elsewhere.",
         "",
         "Sincerely,  ",
         "**[Corresponding Author Full Name, MD/PhD]**  ",

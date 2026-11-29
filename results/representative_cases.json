@@ -40,7 +40,7 @@
       "occlusion_min_drop": -1.2568715810775757
     },
     {
-      "role": "Case C: Shared structural ceiling | Missed by both 2D CNN and Ring-8",
+      "role": "Case C: Shared miss (illustrative) | Missed by both 2D CNN and Ring-8",
       "case_id": "data_1008",
       "md_dB": -7.89,
       "target_central_zone": "upper_nasal_central",

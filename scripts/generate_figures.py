@@ -50,7 +50,7 @@ def make_figure1_cohort_flow(m, out_path):
     for cx in (13.25, 37.25, 62.5, 86.75):
         arrow(cx, 73, cx, 66.5)
 
-    box(2.5, 25, 45.5, 17, "Development Cohort (n = 851; 973 pos central regions / 420 eyes)", ["Release-stratified 5-fold CV (fixed SEED = 20261129)", "All scaling, penalties, Platt params & CNN stopping fitted OOF only", "Measured MD, TD, and PD excluded from all OCT model inputs"], fc="#f1f5f9", ec="#0f172a", lw=1.6, title_fs=8.8, body_fs=7.6)
+    box(2.5, 25, 45.5, 17, "Development Cohort (n = 851; 973 pos central regions / 420 eyes)", ["Release-stratified 5-fold CV (fixed SEED = 20261129)", "Fold-train scaling & L2 tuning; CNN inner-train norm/val stop; OOF Platt", "Measured MD, TD, and PD excluded from all OCT model inputs"], fc="#f1f5f9", ec="#0f172a", lw=1.6, title_fs=8.8, body_fs=7.4)
     box(51.5, 25, 46.0, 17, "Evaluation & Exploratory Analysis Hierarchy", ["Stage 3 Held-Out Eval: 997 eyes (0.10 central FP/eye); 0.25-1.00 whole-field descriptive", "Cross-Device External: 40 Indiana eyes (8 vs 16 sectors, blinded to VF)", "Exploratory Reanalyses (same 997 eyes): Stages 4-5 & Part 2A (3 seeds/Platt)"], fc="#fffbeb", ec="#b45309", lw=1.5, title_fs=8.8, body_fs=7.4)
 
     arrow(13.25, 49, 19.5, 42.5)

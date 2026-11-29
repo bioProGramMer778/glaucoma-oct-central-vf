@@ -743,6 +743,122 @@
           0.448345035105316
         ]
       }
+    },
+    "same_model_calibrated_minus_direct": {
+      "0.25": {
+        "all_recall": {
+          "direct_region": 0.23808255659121172,
+          "calibrated_direct": 0.15632490013315578,
+          "difference": -0.08175765645805594,
+          "difference_ci95": [
+            -0.11417989035836736,
+            -0.057236239173134966
+          ]
+        },
+        "central_recall": {
+          "direct_region": 0.002572898799313894,
+          "calibrated_direct": 0.15866209262435677,
+          "difference": 0.15608919382504288,
+          "difference_ci95": [
+            0.11595213919663172,
+            0.18792613397378735
+          ]
+        },
+        "peripheral_recall": {
+          "direct_region": 0.34414831981460026,
+          "calibrated_direct": 0.1552723059096176,
+          "difference": -0.18887601390498265,
+          "difference_ci95": [
+            -0.22607140553837463,
+            -0.1599683081014141
+          ]
+        },
+        "central_fp_per_eye": {
+          "direct_region": 0.0010030090270812437,
+          "calibrated_direct": 0.1557171514543631,
+          "difference": 0.15471414242728185,
+          "difference_ci95": [
+            0.13866599799398194,
+            0.16875626880641928
+          ]
+        }
+      },
+      "0.50": {
+        "all_recall": {
+          "direct_region": 0.38641810918774966,
+          "calibrated_direct": 0.2804260985352863,
+          "difference": -0.10599201065246339,
+          "difference_ci95": [
+            -0.1349812969672571,
+            -0.07010571999640676
+          ]
+        },
+        "central_recall": {
+          "direct_region": 0.006003430531732418,
+          "calibrated_direct": 0.2915951972555746,
+          "difference": 0.2855917667238422,
+          "difference_ci95": [
+            0.2438360874481498,
+            0.32842799130050637
+          ]
+        },
+        "peripheral_recall": {
+          "direct_region": 0.5577443028196215,
+          "calibrated_direct": 0.2753959057551178,
+          "difference": -0.2823483970645037,
+          "difference_ci95": [
+            -0.3154875723054384,
+            -0.2352906479146909
+          ]
+        },
+        "central_fp_per_eye": {
+          "direct_region": 0.007021063189568706,
+          "calibrated_direct": 0.3029087261785356,
+          "difference": 0.2958876629889669,
+          "difference_ci95": [
+            0.27532597793380137,
+            0.3184553660982949
+          ]
+        }
+      },
+      "1.00": {
+        "all_recall": {
+          "direct_region": 0.6031957390146472,
+          "calibrated_direct": 0.45246338215712384,
+          "difference": -0.15073235685752334,
+          "difference_ci95": [
+            -0.1843083248932425,
+            -0.12143179410875152
+          ]
+        },
+        "central_recall": {
+          "direct_region": 0.060891938250428816,
+          "calibrated_direct": 0.4562607204116638,
+          "difference": 0.395368782161235,
+          "difference_ci95": [
+            0.35328254040224116,
+            0.4346298570539911
+          ]
+        },
+        "peripheral_recall": {
+          "direct_region": 0.8474314407106991,
+          "calibrated_direct": 0.4507531865585168,
+          "difference": -0.3966782541521823,
+          "difference_ci95": [
+            -0.4300266955722282,
+            -0.36833814765553385
+          ]
+        },
+        "central_fp_per_eye": {
+          "direct_region": 0.034102306920762285,
+          "calibrated_direct": 0.6168505516549649,
+          "difference": 0.5827482447342026,
+          "difference_ci95": [
+            0.5566700100300903,
+            0.608826479438315
+          ]
+        }
+      }
     }
   },
   "stage3_md_strata": {

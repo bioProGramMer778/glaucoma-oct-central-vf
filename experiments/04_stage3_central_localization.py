@@ -106,7 +106,8 @@ def compute_metrics(labels, scores, ref_labels, ref_scores):
 
 
 def fp_redistribution_check(rows, primary_json, out_dir):
-    ids = {name: i for i, name in enumerate(sorted({r["case_id"] for r in rows}))}
+    id_col = "case_id" if "case_id" in rows[0] else next(k for k in rows[0] if k.endswith("case_id"))
+    ids = {name: i for i, name in enumerate(sorted({r[id_col] for r in rows}))}
     n = len(ids)
     budgets = (0.25, 0.50, 1.00)
     metrics = ("all_recall", "central_recall", "peripheral_recall", "central_fp_per_eye")
@@ -115,9 +116,9 @@ def fp_redistribution_check(rows, primary_json, out_dir):
         sc = np.array([float(r[model]) for r in rows])
         order = np.argsort(-sc, kind="stable")
         last = np.r_[np.flatnonzero(np.diff(sc[order]) != 0), len(sc) - 1]
-        pos = np.array([r["label"] == "1" for r in rows])[order]
+        pos = np.array([str(r["label"]) == "1" for r in rows])[order]
         cen = np.array([r["zone"].endswith("_central") for r in rows])[order]
-        eyes = np.array([ids[r["case_id"]] for r in rows])[order]
+        eyes = np.array([ids[r[id_col]] for r in rows])[order]
         events = np.stack((~pos, pos, pos & cen, pos & ~cen, ~pos & cen)).astype(float)
         return eyes, events, last
 
@@ -130,21 +131,31 @@ def fp_redistribution_check(rows, primary_json, out_dir):
         outs = cum[1:] / np.r_[se[1:4].sum(axis=1), num][:, None]
         return np.array([np.interp(budgets, x, row) for row in outs]).T
 
-    base, alt = _ordered("raw_td"), _ordered("calibrated_direct")
+    base, dir_ord, alt = _ordered("raw_td"), _ordered("direct_region"), _ordered("calibrated_direct")
     obs = np.ones(n, dtype=int)
-    b_res, a_res = _eval(base, obs), _eval(alt, obs)
+    b_res, d_res, a_res = _eval(base, obs), _eval(dir_ord, obs), _eval(alt, obs)
     draws = np.random.default_rng(20261128).multinomial(n, np.full(n, 1 / n), size=4000)
     boot = np.array([_eval(alt, cnt) - _eval(base, cnt) for cnt in draws])
+    boot_same = np.array([_eval(alt, cnt) - _eval(dir_ord, cnt) for cnt in draws])
     ci = np.percentile(boot, (2.5, 97.5), axis=0)
+    ci_same = np.percentile(boot_same, (2.5, 97.5), axis=0)
     res = {"eyes": n, "paired_resamples": 4000, "descriptive_after_initial_evaluation": True}
     for bi, bval in enumerate(budgets):
         res[f"{bval:.2f}"] = {
             m: {"raw_td": float(b_res[bi, mi]), "calibrated_direct": float(a_res[bi, mi]), "difference": float(a_res[bi, mi] - b_res[bi, mi]), "difference_ci95": ci[:, bi, mi].tolist()}
             for mi, m in enumerate(metrics)
         }
-    for m in ("raw_td", "calibrated_direct"):
-        assert np.isclose(res["0.50"]["central_recall"][m], primary_json["models"][m]["central_recall_at_0.50_false_areas_per_eye"])
-        assert np.isclose(res["0.50"]["central_fp_per_eye"][m], primary_json["models"][m]["central_fp_at_0.50_false_areas_per_eye"])
+    res["same_model_calibrated_minus_direct"] = {
+        f"{bval:.2f}": {
+            m: {"direct_region": float(d_res[bi, mi]), "calibrated_direct": float(a_res[bi, mi]), "difference": float(a_res[bi, mi] - d_res[bi, mi]), "difference_ci95": ci_same[:, bi, mi].tolist()}
+            for mi, m in enumerate(metrics)
+        }
+        for bi, bval in enumerate(budgets)
+    }
+    for m in ("raw_td", "direct_region", "calibrated_direct"):
+        src = res["same_model_calibrated_minus_direct"]["0.50"] if m == "direct_region" else res["0.50"]
+        assert np.isclose(src["central_recall"][m], primary_json["models"][m]["central_recall_at_0.50_false_areas_per_eye"])
+        assert np.isclose(src["central_fp_per_eye"][m], primary_json["models"][m]["central_fp_at_0.50_false_areas_per_eye"])
     (out_dir / "fp_redistribution.json").write_text(json.dumps(res, indent=2) + "\n")
 
 
@@ -177,10 +188,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--indiana", action="store_true")
+    parser.add_argument("--redistribution-only", action="store_true", help="Recompute fp_redistribution.json from saved eval_997_scores.csv and stage3_results.json.")
     args = parser.parse_args()
 
     out_dir = STAGES_DIR / "stage3_central"
     out_dir.mkdir(parents=True, exist_ok=True)
+    if args.redistribution_only:
+        rows = read_csv(out_dir / "eval_997_scores.csv")
+        primary_json = json.loads((out_dir / "stage3_results.json").read_text(encoding="utf-8"))
+        fp_redistribution_check(rows, primary_json, out_dir)
+        print(f"Updated {out_dir / 'fp_redistribution.json'} with vs-ridge and same-model contrasts.")
+        return
     points, positions = load_vf_grid()
     regions = zones(positions)
     all_gdp, gdp = load_gdp(points)

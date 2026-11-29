@@ -72,6 +72,9 @@ def main():
     assert np.isclose(r2a_m["ring8_pointwise"]["central_recall_at_0.10_central_false_areas_per_eye"], s3["models"]["raw_td"]["central_recall_at_0.10_central_false_areas_per_eye"], atol=1e-6)
     assert np.isclose(r2a_m["cnn_seed0"]["central_recall_at_0.10_central_false_areas_per_eye"], s5b["evaluation_997"]["models"]["fullmap_cnn_direct"]["central_recall_at_0.10_central_false_areas_per_eye"], atol=1e-4)
     assert np.isclose(r2b_iu_m["sector8_pointwise"]["central_recall_at_0.10_central_false_areas_per_eye"], s3_iu["models"]["raw_td"]["central_recall_at_0.10_central_false_areas_per_eye"], atol=1e-6)
+    same_fp = s3_fp["same_model_calibrated_minus_direct"]["0.50"]["central_recall"]
+    assert np.isclose(same_fp["difference"], 0.2855917667238422, atol=1e-6)
+    assert np.allclose(same_fp["difference_ci95"], [0.24383598229237306, 0.32842764681933994], atol=1e-6)
 
     s2_check = verify_stage2_csv(s2)
     rows_s3, labels_997 = load_997_csv("stage3_central/eval_997_scores.csv")

@@ -1,0 +1,22 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# Raw clinical datasets & derived patient-level artifacts (keep data/README.md tracked)
+data/*
+!data/README.md
+
+# Local manuscript, presentation, and intermediate per-eye outputs
+local_deliverables/
+results/stages/
+*.docx
+*.pptx
+*.tif
+*.tiff
+*.zip
+*.npz
+*.xlsx

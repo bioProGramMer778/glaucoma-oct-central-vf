@@ -1,0 +1,41 @@
+study:
+  title: "Localizing Central 24-2 Visual Field Defects from Circumpapillary and Wide-Field OCT RNFL: Evaluation Pitfalls and Spatial Deep Learning"
+  target_journal: "Translational Vision Science & Technology (TVST)"
+  primary_seed: 20261129
+  stage2_seed: 20261128
+  pilot_seed: 1128
+  cnn_seeds: [20261129, 20261130, 20261201]
+
+labeling:
+  td_cutoff_db: -6.0
+  min_cluster_points: 3
+  min_adjacent_points_in_zone: 2
+  central_eccentricity_deg: 12.0
+
+quality_control:
+  min_subsector_coverage: 0.50
+  disc_center_max_offset_px: 36.0
+  ring_inner_radius_px: 55.0
+  ring_outer_radius_px: 85.0
+  widefield_polar_inner_px: 40.0
+  widefield_polar_outer_px: 112.0
+  indiana_max_oct_vf_gap_days: 90
+  indiana_min_oct_quality: 20
+
+evaluation:
+  central_fp_budget_per_eye: 0.10
+  whole_field_fp_budgets_per_eye: [0.25, 0.50, 1.00]
+  bootstrap_replicates_primary: 4000
+  bootstrap_replicates_stage2: 2000
+
+cnn_architecture:
+  name: "FullMapRNFLNet"
+  input_shape: [2, 32, 32]
+  field_half_span_px: 108.0
+  channels: [16, 32, 32]
+  dropout: 0.35
+  optimizer: "AdamW"
+  lr: 0.001
+  weight_decay: 0.02
+  max_epochs: 45
+  early_stop_patience: 10

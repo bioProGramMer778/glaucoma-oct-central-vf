@@ -1,0 +1,58 @@
+{
+  "thresholds_010_central_fp_per_eye": {
+    "ring8_pointwise": 9.567017685834864,
+    "fullmap_cnn_direct": 0.3195112645626068
+  },
+  "candidate_counts": {
+    "case_a_mild_gain": 3,
+    "case_b_non_un_gain": 94,
+    "case_c_shared_miss": 463
+  },
+  "selected_cases": [
+    {
+      "role": "Case A: Mild glaucoma (MD >= -6 dB) | 2D CNN detected, Ring-8 missed",
+      "case_id": "data_1574",
+      "md_dB": -6.0,
+      "target_central_zone": "lower_nasal_central",
+      "valid_map_share": 0.9384765625,
+      "cnn_logit": 0.8375312089920044,
+      "cnn_thr_010": 0.3195112645626068,
+      "cnn_percentile": 0.9786807123150238,
+      "ring8_pred_td_severity": 7.937377162023539,
+      "ring8_thr_010": 9.567017685834864,
+      "ring8_percentile": 0.8434913468773514,
+      "occlusion_max_drop": 0.4096511900424957,
+      "occlusion_min_drop": -0.17637430131435394
+    },
+    {
+      "role": "Case B: Non-upper-nasal defect | 2D CNN detected, Ring-8 missed",
+      "case_id": "data_0430",
+      "md_dB": -16.54,
+      "target_central_zone": "lower_nasal_central",
+      "valid_map_share": 0.8388671875,
+      "cnn_logit": 0.7418807148933411,
+      "cnn_thr_010": 0.3195112645626068,
+      "cnn_percentile": 0.9719087032856785,
+      "ring8_pred_td_severity": -11.691837323499893,
+      "ring8_thr_010": 9.567017685834864,
+      "ring8_percentile": 0.0005016302984700275,
+      "occlusion_max_drop": 0.6255513429641724,
+      "occlusion_min_drop": -1.2568715810775757
+    },
+    {
+      "role": "Case C: Shared structural ceiling | Missed by both 2D CNN and Ring-8",
+      "case_id": "data_1008",
+      "md_dB": -7.89,
+      "target_central_zone": "upper_nasal_central",
+      "valid_map_share": 0.921875,
+      "cnn_logit": -0.11518740653991699,
+      "cnn_thr_010": 0.3195112645626068,
+      "cnn_percentile": 0.853774767995987,
+      "ring8_pred_td_severity": 9.363805929320733,
+      "ring8_thr_010": 9.567017685834864,
+      "ring8_percentile": 0.9292701279157262,
+      "occlusion_max_drop": 0.15988989174365997,
+      "occlusion_min_drop": -0.4186708331108093
+    }
+  ]
+}

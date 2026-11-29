@@ -71,7 +71,9 @@ def make_figure1_cohort_flow(m, out_path):
 
 def make_figure2_synthesis(m, out_path):
     """Figure 2: 2x2 FP redistribution trap, matched 0.10 progression, quadrant balance, and multi-seed/Indiana transfer."""
-    s3_fp = m["stage3_fp_redistribution"]
+    s3_same = m["stage3_fp_redistribution"]["same_model_calibrated_minus_direct"]
+    s3_c = m["stage3_central"]["primary_metric_contrasts"]["calibrated_direct_minus_direct_region"]
+    s3_m = m["stage3_central"]["models"]
     s4m = m["stage4_granularity"]["models"]
     s5m = m["stage5_mechanistic"]["models"]
     r2a = m["stage6_robustness"]["part2a_cnn_robustness_and_platt"]["evaluation_997"]
@@ -81,26 +83,40 @@ def make_figure2_synthesis(m, out_path):
 
     ax = axes[0, 0]
     budgets = ("0.25", "0.50", "1.00")
-    x = np.arange(len(budgets))
+    x = np.array([0.0, 1.0, 2.0])
     w = 0.34
-    c_diffs = [s3_fp[b]["central_recall"]["difference"] * 100 for b in budgets]
-    c_cis = np.array([s3_fp[b]["central_recall"]["difference_ci95"] for b in budgets]) * 100
-    p_diffs = [s3_fp[b]["peripheral_recall"]["difference"] * 100 for b in budgets]
-    p_cis = np.array([s3_fp[b]["peripheral_recall"]["difference_ci95"] for b in budgets]) * 100
-    fp_shifts = [s3_fp[b]["central_fp_per_eye"]["difference"] for b in budgets]
+    c_diffs = np.array([s3_same[b]["central_recall"]["difference"] * 100 for b in budgets])
+    c_cis = np.array([s3_same[b]["central_recall"]["difference_ci95"] for b in budgets]) * 100
+    p_diffs = np.array([s3_same[b]["peripheral_recall"]["difference"] * 100 for b in budgets])
+    p_cis = np.array([s3_same[b]["peripheral_recall"]["difference_ci95"] for b in budgets]) * 100
+    fp_shifts = [s3_same[b]["central_fp_per_eye"]["difference"] for b in budgets]
+    c_match_diff = s3_c["estimate"] * 100
+    c_match_ci = np.array(s3_c["ci95"]) * 100
 
+    ax.axvspan(2.65, 3.65, color="#f1f5f9", zorder=0)
+    ax.axvline(2.60, color="#475569", linestyle="--", lw=1.0)
     ax.axhline(0.0, color="#64748b", lw=0.9)
     ax.bar(x - w / 2, c_diffs, width=w, color="#146e9c", label="Central recall shift (pp)", yerr=[c_diffs - c_cis[:, 0], c_cis[:, 1] - c_diffs], capsize=3.5, error_kw={"ecolor": "#1e293b", "lw": 1.1})
     ax.bar(x + w / 2, p_diffs, width=w, color="#d66c40", label="Peripheral recall shift (pp)", yerr=[p_diffs - p_cis[:, 0], p_cis[:, 1] - p_diffs], capsize=3.5, error_kw={"ecolor": "#1e293b", "lw": 1.1})
-    for i, (cd, pd, shift) in enumerate(zip(c_diffs, p_diffs, fp_shifts)):
-        ax.text(i - w / 2, c_cis[i, 1] + 1.5, f"+{cd:.1f} pp\n(+{shift:.2f} FP/eye)", ha="center", va="bottom", fontsize=7.8, color="#0f4c6c")
-        ax.text(i + w / 2, p_cis[i, 0] - 1.5, f"{pd:.1f} pp", ha="center", va="top", fontsize=7.8, color="#9a3412")
-    ax.set_xticks(x)
-    ax.set_xticklabels([f"Whole-field {b} FP/eye" for b in budgets], fontsize=9)
-    ax.set_ylim(-40, 42)
-    ax.set_ylabel("Calibrated direct minus pointwise TD (pp)", fontsize=9.2)
-    ax.set_title("A. Stage 3: False-positive burden redistribution trap", loc="left", fontweight="bold", fontsize=10.5)
-    ax.legend(frameon=False, loc="upper left", fontsize=8.4)
+    ax.bar([3.15], [c_match_diff], width=0.38, color="#b91c1c", label="Central shift @ matched cFP", yerr=[[c_match_diff - c_match_ci[0]], [c_match_ci[1] - c_match_diff]], capsize=3.5, error_kw={"ecolor": "#1e293b", "lw": 1.1})
+
+    c_labels = [
+        f"+{c_diffs[0]:.1f} pp\n(+{fp_shifts[0]:.2f} cFP)",
+        f"+{c_diffs[1]:.1f} pp\n({s3_m['direct_region']['central_recall_at_0.50_false_areas_per_eye']*100:.1f}->{s3_m['calibrated_direct']['central_recall_at_0.50_false_areas_per_eye']*100:.1f}%; +{fp_shifts[1]:.2f} cFP)",
+        f"+{c_diffs[2]:.1f} pp\n(+{fp_shifts[2]:.2f} cFP)",
+    ]
+    for i in range(3):
+        ax.text(x[i] - w / 2, c_cis[i, 1] + 1.5, c_labels[i], ha="center", va="bottom", fontsize=7.3, color="#0f4c6c")
+        ax.text(x[i] + w / 2, p_cis[i, 0] - 1.5, f"{p_diffs[i]:.1f} pp", ha="center", va="top", fontsize=7.6, color="#9a3412")
+    ax.text(3.15, c_match_ci[0] - 1.5, f"{c_match_diff:.1f} pp\n({s3_m['direct_region']['central_recall_at_0.10_central_false_areas_per_eye']*100:.1f}->{s3_m['calibrated_direct']['central_recall_at_0.10_central_false_areas_per_eye']*100:.1f}%)", ha="center", va="top", fontsize=7.5, fontweight="bold", color="#991b1b")
+    ax.text(3.15, 36.0, "Fixed\n0.10 cFP/eye", ha="center", va="center", fontsize=7.6, color="#475569")
+    ax.set_xticks([0.0, 1.0, 2.0, 3.15])
+    ax.set_xticklabels(["Whole 0.25\nFP/eye", "Whole 0.50\nFP/eye", "Whole 1.00\nFP/eye", "Matched 0.10\ncFP/eye"], fontsize=8.5)
+    ax.set_xlim(-0.55, 3.68)
+    ax.set_ylim(-50, 54)
+    ax.set_ylabel("Same-model calibration shift (pp)", fontsize=9.2)
+    ax.set_title("A. Stage 3: Same-model calibration reversal (997 eyes)", loc="left", fontweight="bold", fontsize=10.5)
+    ax.legend(frameon=False, loc="upper left", fontsize=7.8)
     ax.spines[["top", "right"]].set_visible(False)
 
     ax = axes[0, 1]

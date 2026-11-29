@@ -371,17 +371,22 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
 
     intro_paras = [
         [
-            ("Glaucomatous damage involving the central 10 to 12 degrees of visual fixation impairs reading speed, facial recognition, and patient-reported quality of life even in nominally early disease.", "plain"),
-            ("1,10", "sup"),
-            (" Neuro-anatomically, retinal ganglion cell axons serving the inferior macular vulnerability zone project asymmetrically toward the inferotemporal quadrant of the optic nerve head, motivating structure-function pipelines that infer pointwise 24-2 visual field (VF) thresholds or Pattern Deviation (PD) probability maps directly from optical coherence tomography (OCT) retinal nerve fiber layer (RNFL) thickness.", "plain"),
-            ("2-4,10,11", "sup"),
-            (" Nevertheless, translating correlation across heterogeneous cohorts into reliable single-eye localization of focal central VF defects remains vulnerable to three underappreciated methodological pitfalls.", "plain"),
+            ("Glaucomatous neurodegeneration involving the central 10 to 12 degrees of visual fixation disproportionately impairs reading fluency, facial recognition, mobility, and vision-related quality of life even during nominally early disease.", "plain"),
+            ("1,2", "sup"),
+            (" Clinical structure-function studies demonstrate that conventional 6-degree-spaced 24-2 perimetry contains only four test locations inside the central 8 degrees and frequently misses early macular defects confirmed on denser 10-2 visual field (VF) testing.", "plain"),
+            ("3,4", "sup"),
         ],
         [
-            ("First, global severity confounding rewards models that fit patient-level disease stage rather than intra-eye spatial topography. Second, under conventional whole-field false-positive (FP) budgets, regional percentile calibration or location priors can shift score distributions upward in central zones -- artificially inflating apparent central sensitivity strictly by migrating false alarms from peripheral quadrants to central quadrants. Third, routine clinical and AI summaries collapse two-dimensional (2D) wide-field RNFL thickness maps onto thin peripapillary circle scans or 8 to 12 sectors that retain less than one-third of mapped pixels, potentially discarding pre-peripapillary arcuate geometry.", "plain"),
+            ("Neuro-anatomically, retinal ganglion cell (RGC) axons originating in the inferior macular vulnerability zone course arcuately toward the inferotemporal sector of the optic nerve head, whereas papillomacular fibers serving the nasal central region enter more temporally.", "plain"),
+            ("5-9", "sup"),
+            (" Encouraged by strong cohort-wide global correlations, numerous statistical regression and deep learning pipelines have been proposed to infer pointwise 24-2 sensitivities, Total Deviation (TD), or Pattern Deviation (PD) maps directly from optical coherence tomography (OCT) retinal nerve fiber layer (RNFL) thickness.", "plain"),
+            ("10-15", "sup"),
         ],
         [
-            ("To rigorously separate genuine localized structural signal from evaluation artifacts across multiple centers and OCT devices, we assembled 1,888 quality-controlled (QC) glaucoma eyes from three public datasets under cross-release anti-leakage screening. We first conducted locked validation experiments testing severity-matched pair discrimination, equal-capacity Jansonius nerve-fiber-bundle projection, and central regional detection under a strict budget of 0.10 central FP regions per eye, alongside external Spectralis circle-scan transfer and repeat-VF confirmation. We then performed exploratory reanalyses testing circumpapillary angular density (40-feature rings and 16-angular-sector cross-device extraction) against a wide-field 2D spatial-preserving convolutional neural network (CNN) evaluated across multiple random seeds, out-of-fold Platt scaling, mechanistic controls, spatial occlusion, and Mean Deviation (MD) strata.", "plain"),
+            ("Translating cohort-level summary accuracy (such as pointwise mean absolute error [MAE] or correlation) into trustworthy single-eye localization of focal central VF defects, however, remains vulnerable to three underappreciated methodological pitfalls. First, global disease severity confounding rewards models that rank overall glaucomatous stage rather than intra-eye spatial topography. Second, under conventional whole-field false-positive (FP) budgets, regional percentile calibration or location priors can shift central score distributions upward -- artificially inflating apparent central sensitivity strictly by migrating false alarms from peripheral quadrants into central quadrants. Third, routine clinical and AI summaries collapse two-dimensional (2D) wide-field RNFL maps onto thin circumpapillary circle scans or 8 to 12 coarse sectors that discard over 70% of mapped pixels, potentially losing pre-peripapillary arcuate geometry.", "plain"),
+        ],
+        [
+            ("To disentangle genuine localized structural signal from evaluation artifacts across multiple centers and OCT devices, we assembled 1,888 quality-controlled (QC) glaucoma eyes from three public cohorts under explicit cross-release duplication auditing. We first executed locked validation analyses assessing severity-matched pair discrimination, equal-capacity Jansonius fiber-bundle projection, and central regional detection at a strict budget of 0.10 central FP regions per eye, alongside external Spectralis circle-scan transfer and repeat-VF reproducibility. We then conducted exploratory mechanistic reanalyses comparing circumpapillary angular ring expansion (16 and 40 features) against a wide-field 2D spatial-preserving convolutional neural network (CNN) evaluated across multiple random seeds, out-of-fold Platt scaling, spatial occlusion probes, and Mean Deviation (MD) severity strata.", "plain"),
         ],
     ]
 
@@ -390,15 +395,15 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
             ("Because all analyses exclusively reused fully de-identified, publicly released multimodal datasets (Harvard-GDP, Harvard-GF, and Indiana University Nerve Fiber Layer Perimetry), institutional review board oversight and written informed consent were obtained by the original dataset custodians in accordance with the Declaration of Helsinki, and secondary analysis required no additional patient recruitment. Source records underwent staged overlap screening and objective OCT QC requiring an identifiable optic-disc center and >=50% valid pixel coverage across all 32 ring subsectors (Table 1; Figure 1).", "plain"),
         ],
         [
-            ("From Harvard-GDP (1,000 public records; 443 glaucoma-positive; 225x225 RNFL thickness maps paired with 52-point Humphrey 24-2 Total Deviation [TD] and MD), 411 glaucoma eyes passed QC (excluding 18 for insufficient ring coverage and 14 for unresolved disc center); all 1,000 source records were additionally retained as the anti-leakage reference pool.", "plain"),
-            ("5", "sup"),
+            ("From Harvard-GDP (1,000 public records; 443 glaucoma-positive; 225x225 RNFL thickness maps paired with 52-point Humphrey 24-2 TD and MD), 411 glaucoma eyes passed QC (excluding 18 for insufficient ring coverage and 14 for unresolved disc center); all 1,000 source records were additionally retained as the anti-leakage reference pool.", "plain"),
+            ("16", "sup"),
             (" From Harvard-GF (200x200 RNFL maps verified by ZIP CRC checksums), the official validation split was permanently withheld because an independent audit established 22 exact image/VF duplicates overlapping with Harvard-GDP.", "plain"),
-            ("6,7", "sup"),
+            ("17,18", "sup"),
             (f" Screening Harvard-GF test (489 glaucoma records) and previously untouched Harvard-GF training (1,083 glaucoma records) for exact 52-point TD matches and demographic-plus-thickness duplicates against all earlier records yielded 0 detected matches. QC retained 440 GF test eyes (excluding 32 ring coverage, 17 disc center; 1,626 positive regions, 522 central) and {s3['eyes']} GF training eyes (excluding 63 ring coverage, 23 disc center; {s3['central_positives']} central positive regions from {s3['central_positive_eyes']} eyes and {s3['peripheral_positives']} peripheral positive regions). Following Stage 2 evaluation, GDP and GF test were merged into a source-stratified 5-fold development cohort (851 eyes; 973 central positives from 420 eyes).", "plain"),
         ],
         [
             (f"External cross-device transfer was evaluated in the Indiana University NFL Perimetry cohort (Heidelberg Spectralis 768-point circumpapillary circle scans paired with 24-2 pointwise TD, PD, and longitudinal repeat VFs).", "plain"),
-            ("8", "sup"),
+            ("19", "sup"),
             (f" Requiring adult primary glaucoma/suspect (PWG), one eye per subject, and OCT-VF interval <=90 days yielded {s3_iu['eyes']} eyes (18 same-day; median interval 5 days) with {s3_iu['central_positives']} central TD-positive regions across {s3_iu['central_positive_eyes']} eyes ({s3_iu['TD_PD_regional_agreement']['TD_PD_joint_central_regions']}/15 concordant with identically defined PD defects). Right/left eye laterality of 768-point Spectralis B-scans was verified and converted into 8 and 16 standard sectors strictly against vendor 6-sector RNFL averages (median sector disagreement 0.25 and 0.23 um for right and left eyes), completely blinded to all VF outcomes. Additional external datasets (GRAPE, UWHVF, HYGD, REFUGE, PAPILA, OCTID) failed eligibility during formal screening due to absent paired OCT, absent pointwise 24-2 TD matrices, or summary-only OCT release (Supplementary Table S1).", "plain"),
         ],
     ]
@@ -411,14 +416,20 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
             ("Measured VF indices (MD, TD, PD) were never provided as model inputs; all feature standardization, penalty selection, Platt scaling, and neural network early stopping were fitted strictly within the 851-eye development 5-fold splits (fixed SEED = 20261129). Five model tiers were investigated in sequence: (1) Stage 1-2 linear pointwise TD ridge regression baselines (alpha = 100) comparing 8 coarse sectors (r in [55, 85) px), 40-feature rings (8 coarse + 32 local radial-angular residuals, local_penalty = 64), population Jansonius nerve-fiber-bundle projection (anatomy), equal-capacity straight-line geometry (geometry), hemifield-mismatched controls (wrong_map), global mean RNFL (global_oct), and location priors without OCT (position_only); (2) Stage 3 direct L2 logistic regression (direct_region) and regional negative-reference percentile calibration (calibrated_direct, calibrated_td); (3) Stage 4 cross-device angular granularity expansion constructing 24-dim compatible vectors (8 coarse sectors + 16 fine 22.5-deg angular residuals, sector24) extracted identically from Harvard rings and Indiana 768-point circle scans; (4) Stage 5 wide-field 72-dim multi-ring polar representations (r in [40, 112) px) and 2D spatial-preserving CNNs (FullMapRNFLNet); and (5) Part 2A multi-seed stability and leak-free out-of-fold Platt probability scaling.", "plain"),
         ],
         [
-            ("FullMapRNFLNet resampled the disc-centered [-108, +108] px field onto a dual-channel 2x32x32 tensor (z-scored valid RNFL thickness using outer-fold training statistics + binary valid-pixel mask, covering 100% of the field) without horizontal or vertical flip augmentation so quadrant orientation remained intact. Three 3x3 Conv2d-BatchNorm2d-ReLU blocks (2->16->32->32 channels) interleaved with two 2x2 MaxPool2d layers fed an AdaptiveAvgPool2d((4,4)) spatial grid, Dropout(0.35), and Linear(512, 8) predicting logits for all 8 regions jointly (PyTorch 2.4.1, BCEWithLogitsLoss, AdamW lr = 1e-3, weight_decay = 2e-2, cosine annealing T_max = 45 epochs, inner 15% stratified validation 8-zone AUC early stopping). Three independent random seeds (20261129, 20261130, 20261201) formed the 3-seed logit ensemble (cnn_ens3), alongside leak-free per-region Platt logistic scalers fitted strictly on development out-of-fold logits (cnn_seed0_platt, cnn_ens3_platt). Four mechanistic controls probed missing-pixel geometry leakage (fullmap_cnn_mask_only), 22 non-spatial full/hemifield summary statistics (fullmap_global_stats_direct), independent within-hemifield pixel scrambling (fullmap_cnn_hemifield_scrambled), and systematic annular (r < 40, 40 <= r < 55, 55 <= r < 85, r >= 85 px), hemifield, and sliding 5x5-patch occlusion perturbations.", "plain"),
+            ("FullMapRNFLNet resampled the disc-centered [-108, +108] px field onto a dual-channel 2x32x32 tensor (z-scored valid RNFL thickness using outer-fold training statistics + binary valid-pixel mask, covering 100% of the field) without horizontal or vertical flip augmentation so quadrant orientation remained intact. Three 3x3 Conv2d-BatchNorm2d-ReLU blocks (2->16->32->32 channels) interleaved with two 2x2 MaxPool2d layers fed an AdaptiveAvgPool2d((4,4)) spatial grid, Dropout(0.35), and Linear(512, 8) predicting logits for all 8 regions jointly (PyTorch 2.4.1, BCEWithLogitsLoss, AdamW lr = 1e-3, weight_decay = 2e-2, cosine annealing T_max = 45 epochs, inner 15% stratified validation 8-zone AUC early stopping). Three independent random seeds (20261129, 20261130, 20261201) formed the 3-seed logit ensemble (cnn_ens3), alongside leak-free per-region Platt logistic scalers fitted strictly on development out-of-fold logits (cnn_seed0_platt, cnn_ens3_platt).", "plain"),
+            ("20", "sup"),
+            (" Four mechanistic controls probed missing-pixel geometry leakage (fullmap_cnn_mask_only), 22 non-spatial full/hemifield summary statistics (fullmap_global_stats_direct), independent within-hemifield pixel scrambling (fullmap_cnn_hemifield_scrambled), and systematic annular (r < 40, 40 <= r < 55, 55 <= r < 85, r >= 85 px), hemifield, and sliding 5x5-patch occlusion perturbations.", "plain"),
         ],
     ]
 
     methods_sub3 = [
         [
-            ("The pre-specified locked central endpoint (Stage 3) was central regional detection rate (sensitivity) at a strict budget of 0.10 central FP regions per eye via free-response ROC (FROC) interpolation alongside discrete threshold-enumeration verification. To demonstrate FP redistribution, whole-field budgets (0.25, 0.50, 1.00 FP/eye), fixed development-threshold migration (transferring dev 0.10/eye cutoffs without validation tuning), within-eye discordant-quadrant accuracy, within-eye central 4-quadrant ranking concordance (across eyes containing both positive and negative central regions), and MD-stratified AUC (mild MD >= -6 dB, moderate -12 <= MD < -6 dB, severe MD < -12 dB) were quantified. All 95% confidence intervals (CIs) used eye-clustered paired nonparametric bootstrap (4,000 replicates in Stage 3 sensitivity, Stage 4, Stage 5, and Part 2A/2B) to respect intra-eye correlation.", "plain"),
-            ("9", "sup"),
+            ("The pre-specified locked central endpoint (Stage 3) was central regional detection rate (sensitivity) at a strict budget of 0.10 central FP regions per eye via free-response ROC (FROC) interpolation", "plain"),
+            ("21", "sup"),
+            (" alongside discrete threshold-enumeration verification. To demonstrate FP redistribution, whole-field budgets (0.25, 0.50, 1.00 FP/eye), fixed development-threshold migration (transferring dev 0.10/eye cutoffs without validation tuning), within-eye discordant-quadrant accuracy, within-eye central 4-quadrant ranking concordance (across eyes containing both positive and negative central regions), and MD-stratified AUC (mild MD >= -6 dB, moderate -12 <= MD < -6 dB, severe MD < -12 dB) were quantified. All 95% confidence intervals (CIs) used eye-clustered paired nonparametric bootstrap (4,000 replicates in Stage 3 sensitivity, Stage 4, Stage 5, and Part 2A/2B) to respect intra-eye correlation", "plain"),
+            ("22", "sup"),
+            (" in accordance with TRIPOD+AI reporting standards.", "plain"),
+            ("23", "sup"),
             (f" Complete reproducible scripts, environment manifests, and verified summary JSONs are openly archived at {REPO_URL}.", "plain"),
         ],
     ]
@@ -558,16 +569,54 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
     }
 
     disc_paras = [
-        "By enforcing fixed central FP burden, eye-clustered inference, and cross-release overlap exclusion across 1,888 QC-passed eyes, this investigation resolves an apparent paradox in glaucomatous structure-function prediction: why routine circumpapillary OCT pipelines perform well globally yet fail to localize focal central 24-2 defects. Whole-field FP budgets invite upward score migration into central zones (+17.50 pp illusory recall paired with +0.220 central FP/eye and -21.28 pp peripheral loss), while within-eye discordant testing is dominated by peripheral-only patterns (92.8%-95.2%). Moreover, both population fiber-bundle mapping and 16-to-40 sector ring densification across Harvard maps and Spectralis 768-point circle scans failed to improve central detection, identifying narrow peripapillary sampling as an intrinsic information bottleneck.",
-        "Expanding receptive field coverage to the full disc-centered RNFL map via spatial-preserving 2D CNNs overcame that ring ceiling reproducibly across random initializations (17.07% ensemble recall, +3.95 pp; cAUC 0.706), dismantled single-quadrant upper-nasal bias (97.6% to 44.5%-47.7%), and retained true discrimination gains inside mild and moderate disease strata. Occlusion attribution confirmed reliance on inner arcuate peripapillary bundles (40 <= r < 55 px) and anatomically opposing hemifield geometry rather than edge masks or global severity leakage. Crucially, however, within-eye central quadrant ranking plateaued near 62% even for wide-field CNNs.",
-        "Four limitations govern clinical translation and define future priorities: (1) public Harvard releases lack reliable eye laterality (OD/OS), individualized fovea-disc axis alignment, and linked cross-release longitudinal IDs (partially mitigated via within-hemifield controls and Indiana vendor 6-sector laterality checks); (2) Spectralis circle scans in Indiana lack 2D RNFL maps, precluding external cross-device validation of the 2D CNN; (3) absolute central recall under strict 0.10 central FP/eye (17.07% overall, ~10%-12% in mild glaucoma) remains far below the threshold needed to replace functional perimetry; and (4) repeat-VF confirmation in Indiana was limited in sample size and descriptive. Clinically, our findings establish benchmark reporting standards (fixed central FP burden and within-eye discordant testing) and demonstrate that genuine single-eye central VF prediction will require volumetric macular ganglion cell-inner plexiform layer (GCIPL) plus wide-field RNFL integration paired with dense 10-2 confirmation.",
+        [
+            ("By enforcing fixed central FP burden, within-eye discordant testing, and cross-release overlap exclusion across 1,888 QC-passed eyes, this investigation resolves a central paradox in glaucomatous structure-function modeling: why OCT-to-VF pipelines report persuasive cohort-wide correlations or low pointwise MAE while struggling to localize focal central 24-2 defects in individual eyes.", "plain"),
+            ("10-14", "sup"),
+            (" Already in our Stage 1 pilot, a non-topographic MD template achieved lower pointwise MAE (4.78 vs 5.86 dB) yet collapsed to near-chance localization accuracy on severity-matched pairs (44.8% vs 79.3% for 8-sector ridge). More subtly, evaluating models under conventional whole-field FP budgets obscures localization deficits through probability migration: at 0.50 total FP/eye, regional percentile calibration produced +17.50 pp higher apparent central recall exclusively by more than tripling central false alarms (+0.220 FP/eye) at the cost of peripheral sensitivity (-21.28 pp). Analogous to free-response localization principles in radiology", "plain"),
+            ("21", "sup"),
+            (" and calibration pitfalls recognized in clinical prediction modeling,", "plain"),
+            ("24", "sup"),
+            (" central and peripheral zone alert burdens must be stratified independently before clinical sensitivity claims are made.", "plain"),
+        ],
+        [
+            ("Our negative locked results across both circumpapillary projection schemas and ring angular densification pinpoint where conventional peripapillary OCT pipelines hit a biophysical ceiling. Replacing straight-line angular projection with population-averaged Jansonius nerve-fiber-bundle mapping yielded identical overall localization (34.69% vs 34.50%) and missed 48 of 49 central-only discordant quadrants, while quadrupling narrow-ring predictors from 8 to 40 features left 85.9% of central positives jointly uncaptured. Crucially, cross-device transfer to Heidelberg Spectralis 768-point circle scans confirmed exact 0.00 pp change when expanding from 8 to 16 angular sectors. This convergence accords with anatomical personalization studies showing that unaligned population RNFL-to-VF maps suffer from wide inter-individual variability in fovea-to-Bruch's-membrane-opening (FoBMO) axis orientation, optic disc torsion, vessel geometry, and RGC axonal entry angles into the nerve head.", "plain"),
+            ("8,9,25,26", "sup"),
+            (" Without patient-specific anatomical alignment or wide-field sampling, subdividing a thin peripapillary ring merely fits correlated measurement noise along the same 1D trajectory.", "plain"),
+        ],
+        [
+            ("Expanding receptive field coverage across the entire disc-centered RNFL map via FullMapRNFLNet broke through this narrow-ring ceiling reproducibly across three independent random seeds (17.07% ensemble recall, +3.95 pp; cAUC 0.706 vs 0.627), aligning with prior optic-nerve-head en-face and wide-field OCT deep learning studies that preserve 2D spatial context.", "plain"),
+            ("11,13-15", "sup"),
+            (" Unlike circumpapillary baselines -- where 97.6% of high-threshold alerts collapsed into a single zone (upper_nasal_central) -- 2D CNN models balanced detections across quadrants (44.5%-47.7% upper-nasal share) and maintained consistent cAUC advantages within mild (MD >= -6 dB: 0.616 vs 0.538) and moderate (-12 <= MD < -6 dB: 0.576 vs 0.523) glaucoma, demonstrating genuine regional topography rather than global severity grading. Rigorous mechanistic ablations excluded scanner-corner mask leakage (mask_only cAUC 0.512) and decomposed the gain into ~70% nonlinear diffuse hemifield distributions (hemifield_scrambled cAUC 0.682) plus a statistically significant +0.023 increment from intact 2D spatial structure. Concentric and hemifield occlusion further showed that the 80-pixel inner arcuate peripapillary rim (40 <= r < 55 px) carried equal predictive weight (-0.045 AUC drop) to the entire 276-pixel standard ring (-0.046), while inferior retinal occlusion selectively depressed opposing upper_nasal_central discrimination (-0.292), matching known inferotemporal macular bundle vulnerability.", "plain"),
+            ("5,6", "sup"),
+        ],
+        [
+            ("From a dataset-governance standpoint, our protocol operationalizes lessons highlighted by recent audits documenting substantial image-level duplication across public ophthalmic AI benchmarks.", "plain"),
+            ("16-18", "sup"),
+            (" By permanently excluding the compromised Harvard-GF validation release, screening every training and test record against the 1,000-eye Harvard-GDP reference pool for exact TD and demographic-plus-thickness collisions, transferring unrefitted development decision thresholds without validation leakage, and clustering all 4,000 bootstrap replicates strictly by eye,", "plain"),
+            ("22", "sup"),
+            (" the reported effect sizes avoid optimistic inflation. Publishing executable verification audits and conforming to all 27 TRIPOD+AI items further provides a reproducible benchmark for evaluating future ophthalmic spatial architectures.", "plain"),
+            ("23", "sup"),
+        ],
+        [
+            ("Clinically, however, the persistent ~62% within-eye central quadrant ranking concordance ceiling and modest absolute sensitivity (17.07% overall, ~10%-12% in mild glaucoma at 0.10 central FP/eye) carry clear translational implications. Extensive perimetric and histopathological literature establishes that central macular damage often arises as deep, localized ganglion-cell thinning within the macula that is poorly captured by peripapillary RNFL alone and undersampled by standard 24-2 grids.", "plain"),
+            ("1,3,4,27,28", "sup"),
+            (" Recent volumetric wide-field OCT studies combining macular ganglion cell-inner plexiform layer (GCIPL) thickness with wide-field RNFL achieve stronger prediction of central 10-degree and Pattern Deviation maps precisely because they image the soma and dendritic layers where macular vulnerability originates.", "plain"),
+            ("15,29", "sup"),
+            (" Accordingly, wide-field peripapillary RNFL CNNs should not be positioned to replace automated perimetry; rather, under fixed central FP control, they can serve as an upstream risk-stratified triage alert prompting targeted macular GCIPL imaging and confirmatory 10-2 visual field testing.", "plain"),
+        ],
+        [
+            ("Four principal limitations bound interpretation and guide next steps. First, public Harvard RNFL releases omit verified OD/OS laterality, FoBMO axis tilt, and linked longitudinal participant identifiers across releases; although within-hemifield controls and Spectralis 6-sector laterality calibration mitigated asymmetry errors,", "plain"),
+            ("19,26", "sup"),
+            (" prospective cohorts should standardize FoBMO-aligned registration. Second, Indiana external scans are 1D Spectralis circle profiles rather than 2D wide-field thickness maps, limiting cross-device testing to 8-versus-16-sector hypotheses and leaving cross-vendor 2D CNN generalization unverified. Third, even ensemble 2D RNFL CNNs exhibit low single-test central sensitivity in early glaucoma, underscoring the ceiling of circumpapillary/peripapillary RNFL alone. Fourth, Indiana longitudinal repeat-VF confirmation involved small descriptive counts (3 to 6 central-positive eyes). Prospective multi-vendor cohorts uniting FoBMO-registered wide-field RNFL, volumetric macular GCIPL, and paired 24-2 plus 10-2 perimetry are warranted to establish whether multimodal spatial models can cross clinically actionable sensitivity thresholds.", "plain"),
+            ("28,29", "sup"),
+        ],
     ]
 
     main_body_word_count = (
         sum(_count_words("".join(t for t, _ in p)) for p in intro_paras)
         + sum(_count_words("".join(t for t, _ in p)) for p in methods_sub1 + methods_sub2 + methods_sub3)
         + sum(_count_words(t) for plist in results_text.values() for t in plist)
-        + sum(_count_words(t) for t in disc_paras)
+        + sum(_count_words("".join(t for t, _ in p)) for p in disc_paras)
     )
 
     body: list[str] = []
@@ -623,8 +672,8 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
 
     # Discussion
     body.append(_para("Discussion", style="Heading1"))
-    for txt in disc_paras:
-        body.append(_para(txt))
+    for p in disc_paras:
+        body.append(_rich_para(p))
 
     body.append(_para("Acknowledgments and Disclosures", style="Heading2"))
     body.append(_para("The authors thank the investigators of Harvard-GDP, Harvard-GF, and the Indiana University Nerve Fiber Layer Perimetry database for making de-identified multimodal glaucoma datasets publicly available. Commercial Relationships Disclosures: [Author Initials Placeholder], None. Funding: [Grant / Institutional Support Placeholder]."))
@@ -633,17 +682,35 @@ def _build_main_manuscript(m: dict, cases: dict) -> tuple[int, int]:
     # References (AMA)
     body.append(_para("References", style="Heading1"))
     refs = [
-        "1. American Academy of Ophthalmology. Central visual field testing in early glaucoma. Ophthalmology. 2024. PubMed PMID: 38069944.",
-        "2. Wang D, et al. Pointwise prediction of pattern deviation probability maps from wide-field volumetric OCT scans. Ophthalmol Sci. 2026. doi:10.1016/j.xops.2026.101462.",
-        "3. Improving personalized structure to function mapping from optic nerve head to visual field. Transl Vis Sci Technol. 2021;10(1):19. doi:10.1167/tvst.10.1.19.",
-        "4. Jansonius NM, Nevalainen J, Selig B, et al. A mathematical description of nerve fiber bundle trajectories and their variability in the human retina. Vision Res. 2009;49(17):2157-2163. doi:10.1016/j.visres.2009.04.029.",
-        "5. Luo Y, Shi M, Tian Y, Elze T, Wang M. Harvard Glaucoma Detection and Progression (Harvard-GDP): a multimodal multitask dataset and generalization-reinforced semi-supervised learning. Proc IEEE/CVF Int Conf Comput Vis (ICCV). 2023.",
-        "6. Luo Y, Tian Y, Shi M, et al. Harvard Glaucoma Fairness (Harvard-GF): a retinal nerve disease dataset for fairness learning and fair identity normalization. IEEE Trans Med Imaging. 2024. doi:10.1109/TMI.2024.3377552.",
-        "7. Endo I, et al. Implications of image-level duplication in public glaucoma datasets. JAMA Ophthalmol. 2026. doi:10.1001/jamaophthalmol.2026.5155.",
-        "8. Indiana University. Retinal NFL and Perimetry Data Overview (Circumpapillary RNFL and Humphrey Visual Fields). Available at: https://nflperim.iu.edu/s/nflperimetrydata/page/dataoverview.",
-        "9. Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378.",
-        "10. Hood DC, Raza AS, de Moraes CG, Liebmann JM, Ritch R. Glaucomatous damage of the macula. Prog Retin Eye Res. 2013;32:1-21.",
-        "11. Garway-Heath DF, Poinoosawmy D, Fitzke FW, Hitchings RA. Mapping the visual field to the optic disc in normal tension glaucoma eyes. Ophthalmology. 2000;107(10):1809-1815.",
+        "1. WuDunn D, Takusagawa HL, Rosdahl JA, et al. Central visual field testing in early glaucoma: a report by the American Academy of Ophthalmology. Ophthalmology. 2024;131(2):240-248. doi:10.1016/j.ophtha.2023.10.008",
+        "2. Blumberg DM, De Moraes CG, Prager AJ, et al. Association between undetected 10-2 visual field damage and vision-related quality of life in patients with glaucoma. JAMA Ophthalmol. 2017;135(7):742-747. doi:10.1001/jamaophthalmol.2017.1396",
+        "3. Traynis I, De Moraes CG, Raza AS, Liebmann JM, Ritch R, Hood DC. Prevalence and nature of early glaucomatous defects in the central 10\u00b0 of the visual field. JAMA Ophthalmol. 2014;132(3):291-297. doi:10.1001/jamaophthalmol.2013.7656",
+        "4. De Moraes CG, Hood DC, Thenappan A, et al. 24-2 visual fields miss central defects shown on 10-2 tests in glaucoma suspects, ocular hypertensives, and early glaucoma. Ophthalmology. 2017;124(10):1449-1456. doi:10.1016/j.ophtha.2017.04.021",
+        "5. Hood DC, Raza AS, de Moraes CG, Liebmann JM, Ritch R. Glaucomatous damage of the macula. Prog Retin Eye Res. 2013;32:1-21.",
+        "6. Hood DC, Slobodnick A, Raza AS, De Moraes CG, Teng CC, Ritch R. Early glaucoma involves both deep local, and shallow widespread, retinal nerve fiber damage of the macular region. Invest Ophthalmol Vis Sci. 2014;55(2):632-649. doi:10.1167/iovs.13-13130",
+        "7. Garway-Heath DF, Poinoosawmy D, Fitzke FW, Hitchings RA. Mapping the visual field to the optic disc in normal tension glaucoma eyes. Ophthalmology. 2000;107(10):1809-1815.",
+        "8. Jansonius NM, Nevalainen J, Selig B, et al. A mathematical description of nerve fiber bundle trajectories and their variability in the human retina. Vision Res. 2009;49(17):2157-2163. doi:10.1016/j.visres.2009.04.029",
+        "9. Turpin A, McKendrick AM. Improving personalized structure to function mapping from optic nerve head to visual field. Transl Vis Sci Technol. 2021;10(1):19. doi:10.1167/tvst.10.1.19",
+        "10. Guo Z, Kwon YH, Lee K, et al. Optical coherence tomography analysis based prediction of Humphrey 24-2 visual field thresholds in patients with glaucoma. Invest Ophthalmol Vis Sci. 2017;58(10):3975-3985. doi:10.1167/iovs.17-21832",
+        "11. Christopher M, Bowd C, Belghith A, et al. Deep learning approaches predict glaucomatous visual field damage from OCT optic nerve head en face images and retinal nerve fiber layer thickness maps. Ophthalmology. 2020;127(3):346-356. doi:10.1016/j.ophtha.2019.09.036",
+        "12. Mariottoni EB, Datta S, Dov D, et al. Artificial intelligence mapping of structure to function in glaucoma. Transl Vis Sci Technol. 2020;9(2):19. doi:10.1167/tvst.9.2.19",
+        "13. Kihara Y, Montesano G, Chen A, et al. Policy-driven, multimodal deep learning for predicting visual fields from the optic disc and OCT imaging. Ophthalmology. 2022;129(7):781-791. doi:10.1016/j.ophtha.2022.02.017",
+        "14. Lazaridis G, Montesano G, Afgeh SS, et al. Predicting visual fields from optical coherence tomography via an ensemble of deep representation learners. Am J Ophthalmol. 2022;238:52-65. doi:10.1016/j.ajo.2021.12.020",
+        "15. Wang D, Song D, Yang Z, et al. Pointwise prediction of pattern deviation probability maps from wide-field volumetric OCT scans. Ophthalmol Sci. 2026. doi:10.1016/j.xops.2026.101462",
+        "16. Luo Y, Shi M, Tian Y, Elze T, Wang M. Harvard Glaucoma Detection and Progression: a multimodal multitask dataset and generalization-reinforced semi-supervised learning. In: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV). 2023:20471-20482.",
+        "17. Luo Y, Tian Y, Shi M, et al. Harvard Glaucoma Fairness: a retinal nerve disease dataset for fairness learning and fair identity normalization. IEEE Trans Med Imaging. 2024;43(7):2623-2633. doi:10.1109/TMI.2024.3377552",
+        "18. Endo I, Fukuhara Y, Oka S. Implications of image-level duplication in public glaucoma datasets. JAMA Ophthalmol. 2026. doi:10.1001/jamaophthalmol.2026.5155",
+        "19. Indiana University School of Optometry (Swanson Lab). Retinal NFL and Perimetry Data Overview (Circumpapillary RNFL and Humphrey Visual Fields). Available at: https://nflperim.iu.edu/s/nflperimetrydata/page/dataoverview.",
+        "20. Platt JC. Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In: Advances in Large Margin Classifiers. MIT Press; 1999:61-74.",
+        "21. Chakraborty DP. A brief history of free-response receiver operating characteristic paradigm data analysis. Acad Radiol. 2013;20(7):915-919. doi:10.1016/j.acra.2013.03.001",
+        "22. Ying GS, Maguire MG, Glynn RJ, Rosner BA. Tutorial on biostatistics: statistical analysis for correlated binary eye data. Ophthalmic Epidemiol. 2018;25(1):1-12. doi:10.1080/09286586.2017.1320413",
+        "23. Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378.",
+        "24. Van Calster B, McLernon DJ, van Smeden M, et al. Calibration: the Achilles heel of predictive analytics. BMC Med. 2019;17(1):230. doi:10.1186/s12916-019-1466-7",
+        "25. Denniss J, Turpin A, McKendrick AM. Relating optical coherence tomography to visual fields in glaucoma: structure-function mapping, limitations and future applications. Clin Exp Optom. 2019;102(3):291-299. doi:10.1111/cxo.12844",
+        "26. Chauhan BC, Burgoyne CF. From clinical examination of the optic disc to clinical assessment of the optic nerve head: a paradigm change. Am J Ophthalmol. 2013;156(2):218-227.e2. doi:10.1016/j.ajo.2013.04.016",
+        "27. Grillo LM, Wang DL, Ramachandran R, et al. The 24-2 visual field test misses central macular damage confirmed by the 10-2 visual field test and optical coherence tomography. Transl Vis Sci Technol. 2016;5(2):15. doi:10.1167/tvst.5.2.15",
+        "28. Hood DC. Improving our understanding, and detection, of glaucomatous damage: an approach based upon optical coherence tomography (OCT). Prog Retin Eye Res. 2017;57:46-75. doi:10.1016/j.preteyeres.2016.12.002",
+        "29. Hashimoto Y, Asaoka R, Kiwaki T, et al. Deep learning model to predict visual field in central 10\u00b0 from optical coherence tomography measurement in glaucoma. Br J Ophthalmol. 2021;105(4):507-513. doi:10.1136/bjophthalmol-2019-315600",
     ]
     for r in refs:
         body.append(_para(r, space_after=60, font_size_half_pt=22))

@@ -71,7 +71,7 @@ glaucoma-oct-central-vf/
 
 ## Setup & Installation
 
-Python `>=3.8` with PyTorch, NumPy, SciPy, Matplotlib, Pillow, NetworkX, and PyYAML is required:
+Python `>=3.10` (verified on Python `3.11`) with PyTorch, NumPy, SciPy, Matplotlib, Pillow, NetworkX, Requests, and openpyxl is required:
 
 ```bash
 pip install -r requirements.txt

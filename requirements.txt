@@ -1,9 +1,8 @@
-numpy>=1.23.5
-scipy>=1.10.1
-matplotlib>=3.7.2
+numpy>=1.26.0
+scipy>=1.11.0
+matplotlib>=3.8.0
 torch>=2.4.1
 Pillow>=10.4.0
-networkx>=3.1
+networkx>=3.2
 requests>=2.31.0
 openpyxl>=3.1.5
-python-pptx>=1.0.2

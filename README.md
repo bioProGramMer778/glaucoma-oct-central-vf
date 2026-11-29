@@ -1,14 +1,14 @@
 # Localizing Central 24-2 Visual Field Defects from Circumpapillary and Wide-Field OCT RNFL
 
 [![Journal Target](https://img.shields.io/badge/Target%20Journal-TVST%20(ARVO)-0A4A7A)](#)
-[![Compliance](https://img.shields.io/badge/Reporting-TRIPOD%2BAI%20(27%2F27)-1B7F5C)](docs/TRIPOD_AI_CHECKLIST.md)
+[![Compliance](https://img.shields.io/badge/Reporting-TRIPOD%2BAI%20(Subitem--Level)-1B7F5C)](docs/TRIPOD_AI_CHECKLIST.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
 
 Official reproducible research codebase accompanying the manuscript:
 
 > **Localizing Central 24-2 Visual Field Defects from Circumpapillary and Wide-Field OCT RNFL: Evaluation Pitfalls and Spatial Deep Learning**
 
-This repository evaluates whether peripapillary and wide-field optical coherence tomography (OCT) retinal nerve fiber layer (RNFL) thickness maps localize focal **central 24-2 visual field (VF) defects (radial eccentricity r <= 12 deg)** across **1,888 quality-controlled glaucoma eyes** from three public multi-center cohorts (`Harvard-GDP`, `Harvard-GF`, and `Indiana University NFL Perimetry`), screened for exact cross-release TD/summary matches (noting that absent cross-release participant IDs preclude ruling out cross-visit overlap) and evaluated strictly under controlled central false-positive (FP) burden.
+This repository evaluates whether peripapillary and wide-field optical coherence tomography (OCT) retinal nerve fiber layer (RNFL) thickness maps localize focal **central 24-2 visual field (VF) defects (radial eccentricity r <= 12 deg; 12 central points, 3/quadrant)** across **1,888 quality-controlled glaucoma eyes** from three public multi-center cohorts (`Harvard-GDP`, `Harvard-GF`, and `Indiana University NFL Perimetry`), screened for exact cross-release TD and demographic-plus-TD/fingerprint near-matches (noting that absent cross-release participant IDs preclude ruling out cross-visit overlap) and evaluated strictly under controlled central false-positive (FP) burden.
 
 ---
 
@@ -18,7 +18,7 @@ This repository evaluates whether peripapillary and wide-field optical coherence
 | :--- | :--- | :--- | :--- |
 | **Stage 1: Severity-Matched Pilot** | Harvard-GDP (`165` holdout / `410` Stage 1 eyes; `58` pairs) | 8-sector ridge `79.3%` (`46/58`) vs +32 local ring residuals `72.4%` (`-6.9 pp`, `95% CI -19.0 to +5.2`) vs measured-MD comparator `44.8%` (`26.0/58`: `24` wins, `4` ties) | Coarse 8-sector RNFL captures within-cohort spatial signal missed by pointwise MAE (`5.86` vs `4.78 dB`) |
 | **Stage 2: Anatomical Projection** | Harvard-GF `test` (`440` eyes) | Jansonius bundle `34.69%` vs straight geometry `34.50%` (`+0.18 pp`, `95% CI -1.19 to +1.48`); central-only discordant `1/49` | Equal-capacity population nerve-fiber projection does not improve localization |
-| **Stage 3: Locked Central & FP Trap** | Harvard-GF `training` (`997` eyes, `1,166` cPos across `492` eyes) | At `0.10` cFP/eye: `calibrated_direct 9.78%` vs `direct_region 14.41%` (`-4.63 pp`) & `raw_td 13.12%` (`-3.34 pp`). At descriptive `0.50` whole-field FP/eye: `+28.56 pp` same-model / `+17.50 pp` vs ridge via central FP `+0.296` / `+0.220/eye` | Whole-field FP budgets invite central FP migration; reporting separate central FP burden & transferred cutoffs is essential |
+| **Stage 3: Held-Out Central & FP Trap** | Harvard-GF `training` (`997` eyes, `1,166` cPos across `492` eyes) | At `0.10` cFP/eye: `calibrated_direct 9.78%` vs `direct_region 14.41%` (`-4.63 pp`) & `raw_td 13.12%` (`-3.34 pp`). At descriptive `0.50` whole-field FP/eye: `+28.56 pp` same-model / `+17.50 pp` vs ridge via central FP `+0.296` / `+0.220/eye` | Whole-field FP budgets invite central FP migration; reporting separate central FP burden & transferred cutoffs is essential |
 | **Stage 4 & 2B: Ring Granularity** | Harvard (`997`) & Indiana Spectralis (`40`; `15` cPos/`9` eyes) | Harvard 40-dim `13.55%` vs `13.12%` (`+0.43 pp`); Indiana `8` vs `16` sectors `46.67%` vs `46.67%` (`0.00 pp`, wide `95% CI -7.14 to +29.41`) | Narrow-ring angular resolution adds minimal sensitivity; 1D Indiana transfer has wide uncertainty |
 | **Stage 5 & 2A: Wide-Field 2D CNN (Exploratory)** | Harvard-GF `training` (same `997` eyes) | `FullMapRNFLNet` 3-seed ensemble **`17.07%`** (`+3.95 pp` vs ridge; `cAUC 0.706` vs `0.627`; transferred dev cutoff `15.44%` @ `0.080` cFP/eye), yet seed 0 vs `ring8_direct` `+1.97 pp` (`-1.07 to +5.98`) & within-eye ranking **`62.17%`** vs `62.64%` (`direct`) / `63.55%` (`global stats`) | Wide-field 2D CNN improves per-zone cAUC & quadrant balance, without surpassing direct/global models on within-eye ranking |
 
@@ -29,18 +29,18 @@ This repository evaluates whether peripapillary and wide-field optical coherence
 ```text
 glaucoma-oct-central-vf/
 ├── configs/
-│   └── study_config.yaml               # Locked thresholds, QC criteria, seeds, CNN hyperparameters
+│   └── study_config.yaml               # Operating budgets, QC criteria, seeds, CNN hyperparameters
 ├── data/
 │   └── README.md                       # Public dataset download links & directory layout (data files git-ignored)
 ├── docs/
-│   ├── STUDY_PROTOCOL.md               # Staged hypotheses, primary endpoints, and statistical protocol
+│   ├── STUDY_PROTOCOL.md               # Staged design chronology, primary endpoints, and statistical plan
 │   ├── PUBLIC_DATASET_AUDIT.md         # Cross-release duplicate screening & external dataset eligibility
-│   └── TRIPOD_AI_CHECKLIST.md          # Complete 27-item TRIPOD+AI reporting checklist
+│   └── TRIPOD_AI_CHECKLIST.md          # Official BMJ 2024 TRIPOD+AI subitem-level reporting checklist
 ├── experiments/
 │   ├── 01_prepare_indiana.py           # Parse Heidelberg 768-pt Spectralis OCT & 24-2 VFs + laterality audit
 │   ├── 02_stage1_pilot_pairs.py        # Severity-matched within-dataset pairing pilot (Harvard-GDP)
 │   ├── 03_stage2_anatomical_mapping.py # Jansonius vs straight-line geometry + discordant quadrant test
-│   ├── 04_stage3_central_localization.py # Locked central 0.10 cFP/eye, FP trap, MD strata & Indiana transfer
+│   ├── 04_stage3_central_localization.py # Held-out central 0.10 cFP/eye, FP trap, MD strata & Indiana transfer
 │   ├── 05_stage4_ring_granularity.py   # Narrow-ring angular/radial refinement (8 vs 40 ring features)
 │   ├── 06_stage5_widefield_cnn.py      # FullMapRNFLNet 2D CNN training, 72-dim polar & coverage analysis
 │   ├── 07_stage5_mechanistic_ablations.py # Mask-only, global-stats, hemifield-scrambled & occlusion probes
@@ -63,7 +63,7 @@ glaucoma-oct-central-vf/
         ├── vf_geometry.py              # 52-pt 24-2 grid, 8-region partition, hemifield cluster labeling
         ├── anatomy.py                  # Jansonius bundle trajectories, sector extractors & masking
         ├── datasets.py                 # Harvard-GDP/GF/Indiana loaders, QC filters & overlap audit
-        ├── evaluation.py               # FROC recall@FP/eye, fixed-threshold transfer, 4000-rep bootstrap
+        ├── evaluation.py               # FROC recall@FP/eye, fixed-threshold transfer, stratified bootstrap
         └── models.py                   # Ridge/logistic baselines & FullMapRNFLNet architecture
 ```
 
@@ -100,7 +100,7 @@ Raw public datasets are not redistributed in this repository; see [`data/README.
 
 ## Reproducing the Staged Pipeline
 
-Execute all locked and exploratory analyses sequentially:
+Execute all staged primary and exploratory analyses sequentially:
 
 ```bash
 python experiments/02_stage1_pilot_pairs.py

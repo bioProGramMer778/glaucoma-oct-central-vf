@@ -72,7 +72,7 @@ def tune_mapped_ridge(x, y, columns, folds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--validate", action="store_true", help="Run locked Stage 2 Harvard-GF test validation.")
+    parser.add_argument("--validate", action="store_true", help="Run Stage 2 Harvard-GF test validation.")
     args = parser.parse_args()
 
     out_dir = STAGES_DIR / "stage2_anatomy"

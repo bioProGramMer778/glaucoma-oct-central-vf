@@ -142,7 +142,7 @@ def evaluate_pairs(hits, tag):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--holdout", action="store_true", help="Evaluate locked Stage 1 Harvard-GDP holdout pairs.")
+    parser.add_argument("--holdout", action="store_true", help="Evaluate Stage 1 Harvard-GDP holdout pairs.")
     args = parser.parse_args()
 
     out_dir = STAGES_DIR / "stage1_pilot"

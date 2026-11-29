@@ -349,7 +349,7 @@ def matrix_from_ring_eyes(eyes):
 
 
 def load_all_full_cohorts(points, data_dir=DATA_DIR):
-    """Load 851-eye dev set (GDP + GF-test) and untouched 997-eye GF-training set with full 2D maps."""
+    """Load 851-eye dev set (GDP + GF-test) and reserved 997-eye GF-training set with full 2D maps."""
     records = read_csv(data_dir / "data_summary.csv")
     assert len(records) == N_GDP_TOTAL
     all_gdp, gdp_pos = [], []

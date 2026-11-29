@@ -25,8 +25,9 @@ quality_control:
 evaluation:
   central_fp_budget_per_eye: 0.10
   whole_field_fp_budgets_per_eye: [0.25, 0.50, 1.00]
-  bootstrap_replicates_primary: 4000
-  bootstrap_replicates_stage2: 2000
+  bootstrap_replicates_stage1_pairs: 20000
+  bootstrap_replicates_stage2_and_stage3_primary: 2000
+  bootstrap_replicates_redistribution_and_exploratory: 4000
 
 cnn_architecture:
   name: "FullMapRNFLNet"

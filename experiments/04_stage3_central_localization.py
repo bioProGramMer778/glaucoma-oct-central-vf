@@ -1,4 +1,4 @@
-"""Stage 3: Locked central 24-2 localization (n = 997), Indiana transfer (n = 40), FP redistribution, and repeat VF."""
+"""Stage 3: Held-out central 24-2 localization (n = 997), Indiana transfer (n = 40), FP redistribution, and repeat VF."""
 
 import argparse
 from collections import Counter

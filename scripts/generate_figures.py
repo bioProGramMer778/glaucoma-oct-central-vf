@@ -38,8 +38,8 @@ def make_figure1_cohort_flow(m, out_path):
     s3_total = s3_qc["passed"] + s3_qc["center_unresolved"] + s3_qc["insufficient_ring_coverage"]
 
     box(2.5, 73, 21.5, 18, "Harvard-GDP (Source)", ["1,000 public records (225x225)", "443 glaucoma-positive records", "All 1,000 in match screen"], fc="#eff6ff", ec="#146e9c")
-    box(26.5, 73, 21.5, 18, "Harvard-GF test (Source)", [f"{s2_total} glaucoma records (200x200)", "Strict CRC ZIP extraction", f"0/{s2_total} exact TD/summary vs GDP"], fc="#eff6ff", ec="#146e9c")
-    box(51.5, 73, 22.0, 18, "Harvard-GF training (Source)", [f"{s3_total} glaucoma records (200x200)", "Untouched GF split", f"0/{s3_total} exact TD/summary vs 1,489"], fc="#fff7ed", ec="#d66c40")
+    box(26.5, 73, 21.5, 18, "Harvard-GF test (Source)", [f"{s2_total} glaucoma records (200x200)", "Strict CRC ZIP extraction", f"0/{s2_total} flagged by TD/near-match screen"], fc="#eff6ff", ec="#146e9c")
+    box(51.5, 73, 22.0, 18, "Harvard-GF training (Source)", [f"{s3_total} glaucoma records (200x200)", "Held-out GF training split", f"0/{s3_total} flagged by TD/near-match screen"], fc="#fff7ed", ec="#d66c40")
     box(76.0, 73, 21.5, 18, "Indiana NFL Perimetry", ["Spectralis 768-pt circle scan", "Adult PWG, same eye, gap <=90d", "Vendor 6-sector OD/OS check"], fc="#f0fdf4", ec="#15803d")
 
     box(2.5, 49, 21.5, 17, "GDP QC-Passed (n = 411)", ["Excl. 32 (18 ring, 14 disc)", "Stage 1: 245+165=410 (1 tech-excl.)", "All 411 -> Stage 2 & Stage 3 Dev"], fc="#f8fafc", ec="#38445c")
@@ -51,7 +51,7 @@ def make_figure1_cohort_flow(m, out_path):
         arrow(cx, 73, cx, 66.5)
 
     box(2.5, 25, 45.5, 17, "Development Cohort (n = 851; 973 pos central regions / 420 eyes)", ["Release-stratified 5-fold CV (fixed SEED = 20261129)", "All scaling, penalties, Platt params & CNN stopping fitted OOF only", "Measured MD, TD, and PD excluded from all OCT model inputs"], fc="#f1f5f9", ec="#0f172a", lw=1.6, title_fs=8.8, body_fs=7.6)
-    box(51.5, 25, 46.0, 17, "Evaluation & Exploratory Analysis Hierarchy", ["Locked Stage 3 Primary: 997 eyes (0.10 central FP/eye); 0.25-1.00 whole-field descriptive", "Cross-Device External: 40 Indiana eyes (8 vs 16 sectors, blinded to VF)", "Exploratory Reanalyses (same 997 eyes): Stages 4-5 & Part 2A (3 seeds/Platt)"], fc="#fffbeb", ec="#b45309", lw=1.5, title_fs=8.8, body_fs=7.4)
+    box(51.5, 25, 46.0, 17, "Evaluation & Exploratory Analysis Hierarchy", ["Stage 3 Held-Out Eval: 997 eyes (0.10 central FP/eye); 0.25-1.00 whole-field descriptive", "Cross-Device External: 40 Indiana eyes (8 vs 16 sectors, blinded to VF)", "Exploratory Reanalyses (same 997 eyes): Stages 4-5 & Part 2A (3 seeds/Platt)"], fc="#fffbeb", ec="#b45309", lw=1.5, title_fs=8.8, body_fs=7.4)
 
     arrow(13.25, 49, 19.5, 42.5)
     arrow(37.25, 49, 31.0, 42.5)
@@ -107,14 +107,14 @@ def make_figure2_synthesis(m, out_path):
     cal_pt = m["stage3_calibrated_direct_boot4000"]["calibrated_direct_0.10"]
     cal_ci = m["stage3_calibrated_direct_boot4000"]["calibrated_direct_0.10_ci95"]
     entries = [
-        ("Location only (no OCT) [Locked]", s4m["position_only"]["central_recall_at_0.10_central_false_areas_per_eye"], s4m["position_only"]["central_recall_at_0.10_ci95"], "#93909a", True),
+        ("Location only (no OCT) [Stage 3]", s4m["position_only"]["central_recall_at_0.10_central_false_areas_per_eye"], s4m["position_only"]["central_recall_at_0.10_ci95"], "#93909a", True),
         ("2D CNN mask-only [Expl.]", s5m["fullmap_cnn_mask_only"]["central_recall_at_0.10_central_false_areas_per_eye"], s5m["fullmap_cnn_mask_only"]["central_recall_at_0.10_ci95"], "#b09e80", False),
-        ("Direct + calibration [Locked]", cal_pt, cal_ci, "#93909a", True),
+        ("Direct + calibration [Stage 3]", cal_pt, cal_ci, "#93909a", True),
         ("Global mean RNFL [Expl.]", s4m["global_oct"]["central_recall_at_0.10_central_false_areas_per_eye"], s4m["global_oct"]["central_recall_at_0.10_ci95"], "#7d8898", False),
-        ("Ring-8 pointwise TD [Locked]", s5m["ring8_pointwise"]["central_recall_at_0.10_central_false_areas_per_eye"], s5m["ring8_pointwise"]["central_recall_at_0.10_ci95"], "#38445c", True),
+        ("Ring-8 pointwise TD [Stage 3]", s5m["ring8_pointwise"]["central_recall_at_0.10_central_false_areas_per_eye"], s5m["ring8_pointwise"]["central_recall_at_0.10_ci95"], "#38445c", True),
         ("Ring-40 fine pointwise TD [Expl.]", s4m["all_fine"]["central_recall_at_0.10_central_false_areas_per_eye"], s4m["all_fine"]["central_recall_at_0.10_ci95"], "#38445c", False),
         ("2D CNN hemifield-scrambled [Expl.]", s5m["fullmap_cnn_hemifield_scrambled"]["central_recall_at_0.10_central_false_areas_per_eye"], s5m["fullmap_cnn_hemifield_scrambled"]["central_recall_at_0.10_ci95"], "#146e9c", False),
-        ("Ring-8 direct logit [Locked]", s5m["ring8_direct"]["central_recall_at_0.10_central_false_areas_per_eye"], s5m["ring8_direct"]["central_recall_at_0.10_ci95"], "#64937d", True),
+        ("Ring-8 direct logit [Stage 3]", s5m["ring8_direct"]["central_recall_at_0.10_central_false_areas_per_eye"], s5m["ring8_direct"]["central_recall_at_0.10_ci95"], "#64937d", True),
         ("2D CNN full-map (seed 0) [Expl.]", s5m["fullmap_cnn_direct"]["central_recall_at_0.10_central_false_areas_per_eye"], s5m["fullmap_cnn_direct"]["central_recall_at_0.10_ci95"], "#d66c40", False),
         ("2D CNN 3-seed ensemble [Expl.]", r2a["models"]["cnn_ens3"]["central_recall_at_0.10_central_false_areas_per_eye"], r2a["models"]["cnn_ens3"]["central_recall_at_0.10_ci95"], "#b91c1c", False),
     ]
